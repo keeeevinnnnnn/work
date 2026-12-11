@@ -171,6 +171,28 @@ body {
 .tools { display: flex; gap: 8px; margin-top: 8px; }
 .tools .btn { flex: 1; }
 
+/* 贴上参数 */
+.paste { margin-top: 8px; }
+.paste textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  font: 12px/1.5 ui-monospace, "SF Mono", Menlo, monospace;
+  color: #111;
+  resize: none;
+  background: #fafafa;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.15s ease-out, background-color 0.15s ease-out;
+}
+.paste textarea::placeholder { font-family: Inter, "SF Pro Text", "PingFang SC", sans-serif; color: #b4b4ba; }
+.paste textarea:focus { background: #fff; border-color: #111; }
+.pasteHint { margin: 8px 0 0; font-size: 12px; line-height: 1.6; color: #b4b4ba; }
+.pasteHint.ok { color: #111; }
+.pasteHint.bad { color: #c2410c; }
+
 #rmHint { display: none; padding: 10px 12px; margin-bottom: 16px; font-size: 12px; line-height: 1.6; color: #7a5b00; background: #fff8e1; border-radius: 10px; }
 
 /* 每组动效一段，用细线分开 */
@@ -619,6 +641,10 @@ body {
   <div class="tools">
     <button type="button" class="btn" id="btnReset">重置参数</button>
     <button type="button" class="btn" id="btnCopy">复制参数</button>
+  </div>
+  <div class="paste">
+    <textarea id="pasteBox" rows="2" spellcheck="false" placeholder="把复制的参数贴到这里，自动套用"></textarea>
+    <p id="pasteHint" class="pasteHint">分享调好的效果：点「复制参数」→ 把文字发给对方 → 对方贴到上面这格。</p>
   </div>
 
   
@@ -1164,6 +1190,8 @@ function renderControls() {
 function resetConfig() {
   Object.values(CONTROLS).flat().forEach((c) => writePath(CONFIG, c.path, readPath(DEFAULTS, c.path)))
   $$(".ctl").forEach(syncControl)
+  document.getElementById("pasteBox").value = ""
+  applyPasted("")
   replay()
 }
 
@@ -1179,6 +1207,40 @@ async function copyConfig(button) {
     button.textContent = "复制失败"
   }
   setTimeout(() => (button.textContent = "复制参数"), 1500)
+}
+
+const PASTE_GUIDE = "分享调好的效果：点「复制参数」→ 把文字发给对方 → 对方贴到上面这格。"
+
+/**
+ * 把「复制参数」得到的文字读回来并套用。
+ * 一行一个「路径: 数值」，只认面板上有滑杆的那些路径，数值超出滑杆范围会夹回范围内；认不得的行直接略过
+ */
+function applyPasted(text) {
+  const hint = document.getElementById("pasteHint")
+  if (!text.trim()) {
+    hint.textContent = PASTE_GUIDE
+    hint.className = "pasteHint"
+    return
+  }
+  const known = new Map(Object.values(CONTROLS).flat().map((c) => [c.path, c]))
+  let applied = 0
+  for (const line of text.split("\n")) {
+    const match = line.match(/^\s*([\w.]+)\s*[:=]\s*(-?\d+(?:\.\d+)?)/)
+    const control = match && known.get(match[1])
+    if (!control) continue
+    const value = Math.min(control.max, Math.max(control.min, Number(match[2])))
+    writePath(CONFIG, control.path, value)
+    applied++
+  }
+  if (!applied) {
+    hint.textContent = "没有认到可用的参数。请贴上从「复制参数」得到的整段文字。"
+    hint.className = "pasteHint bad"
+    return
+  }
+  $$(".ctl").forEach(syncControl)
+  replay()
+  hint.textContent = `已套用 ${applied} 项，画面已重播。数字变黑的是与默认不同的。`
+  hint.className = "pasteHint ok"
 }
 
 /** 手机画面等比缩放到合适大小 */
@@ -1214,6 +1276,7 @@ function init() {
   renderControls()
   document.getElementById("btnReset").addEventListener("click", resetConfig)
   document.getElementById("btnCopy").addEventListener("click", (e) => copyConfig(e.currentTarget))
+  document.getElementById("pasteBox").addEventListener("input", (e) => applyPasted(e.currentTarget.value))
   $$("[data-rate]").forEach((b) => b.addEventListener("click", () => setRate(Number(b.dataset.rate))))
   $$("[data-toggle]").forEach((sw) => {
     sw.addEventListener("click", () => {
