@@ -594,6 +594,16 @@ body {
   </div>
 
   <section class="card">
+    <header><h2>0 · 进场（点「重播」再看）</h2></header>
+    <ul>
+      <li>标题从上方落下，闪电<b>闪两下才亮稳</b></li>
+      <li>四台设备<b>依次浮起</b>（上 → 左 → 右 → 下，各错开 0.15 秒）</li>
+      <li>每台设备浮起后，盲盒<b>从上方落入</b>，盒底的光亮一下，按钮跟着长出</li>
+      <li>约 2.5 秒播完，之后播报才从右侧进入、盲盒才开始抖</li>
+    </ul>
+  </section>
+
+  <section class="card">
     <header><h2>1 · 灯光氛围</h2><button type="button" class="switch" role="switch" aria-checked="true" data-toggle="lights" aria-label="开关"></button></header>
     <ul>
       <li>左右两道舞台光束：以灯源为轴<b>左右摇摆 ±7°</b>，单程 3.1 / 4.3 秒，两道不同步</li>
@@ -644,7 +654,31 @@ body {
  * 调参只改下面 CONFIG。
  * ============================================================ */
 
+/** 进场曲线：前段快、长尾落定 */
+const EASE = {
+  power3Out: "cubic-bezier(0.165, 0.84, 0.44, 1)",
+  backOut: "cubic-bezier(0.175, 0.885, 0.32, 1.275)", // 略微冲过头再回来
+}
+
 const CONFIG = {
+  /* ---------- 0. 进场编排（只播一次，点「重播」可再看） ---------- */
+  intro: {
+    titleAt: 100,             // 标题开始落下
+    titleDrop: 28,            // 标题从上方多少 px 落下
+    boltAt: 750,              // 标题落定后闪电“通电”
+    deviceAt: 300,            // 第一台设备开始浮起
+    deviceOrder: [1, 2, 3, 4],// 浮起顺序：上 → 左 → 右 → 下
+    deviceStagger: 150,       // 相邻设备错开（ms）
+    deviceRise: 48,           // 设备从下方多少 px 浮起
+    boxAfter: 500,            // 设备开始浮起后多久，盲盒从上方落入（ms）
+    boxDrop: 56,              // 盲盒下落距离（px），3 号盒很小，减半
+    boxDuration: 550,         // 盲盒下落时长（ms）
+    flareScale: 1.7,          // 盲盒落到位时，盒底那团光放大到 1.7 倍再收回
+    pillAfter: 380,           // 盲盒开始下落后多久，按钮长出来（ms）
+    tickerAt: 1700,           // 播报第一条从右侧进入的时刻
+    loopsAt: 2500,            // 进场开始后多久，盲盒才开始第一轮抖动（ms）
+  },
+
   /* ---------- 1. 灯光氛围 ---------- */
   lights: {
     // 呼吸：亮度在 [最暗, 最亮] 之间来回，period 是暗到亮单程时长（ms）
@@ -663,7 +697,7 @@ const CONFIG = {
 
   /* ---------- 2. 中奖播报 ---------- */
   ticker: {
-    // 两行：top 是设计稿里的位置（px，相对活动区）；phase 是起跑时这一行已经走了一趟的几成
+    // 两行：top 是设计稿里的位置（px，相对活动区）；phase 是不播进场时，起跑那刻这一行已经走了一趟的几成
     rows: [{ top: 117, phase: 0.034 }, { top: 146, phase: 0.144 }],
     perRow: 3,          // 每行同时在跑的胶囊数
     gap: 30,            // 同一行相邻胶囊的间距（px）
@@ -711,7 +745,7 @@ const $ = (selector) => document.querySelector(selector)
 const pick = (list, index) => list[index % list.length]
 
 /** 各组动画的 Animation 实例，暂停 / 重播 / 开关都靠它 */
-const registry = { lights: new Set(), ticker: new Set(), boxes: new Set(), sweep: new Set() }
+const registry = { lights: new Set(), ticker: new Set(), boxes: new Set(), sweep: new Set(), intro: new Set() }
 const state = {
   playing: true,
   rate: 1,
@@ -791,7 +825,7 @@ function buildLights() {
  * ============================================================ */
 let messageCursor = 0
 
-function buildTicker() {
+function buildTicker({ withIntro }) {
   const cfg = CONFIG.ticker
   const spacing = cfg.width + cfg.gap                 // 相邻胶囊左缘的距离
   const travel = spacing * cfg.perRow                 // 一趟走的总距离，保证首尾相接间距不变
@@ -822,8 +856,13 @@ function buildTicker() {
     const duration = (travel / cfg.speed) * 1000
     row.style.top = `${cfg.rows[rowIndex].top}px`
     $$(".tk-item", row).forEach((item, i) => {
-      // 负 delay 让画面一开始就有胶囊在路上
-      launch(item, duration, -duration * ((i / cfg.perRow + cfg.rows[rowIndex].phase) % 1))
+      if (withIntro) {
+        // 播进场时：画面先空着，到播报那一拍才陆续从右侧进入；第二行晚半个间隔
+        launch(item, duration, CONFIG.intro.tickerAt + (duration * (i + rowIndex * 0.5)) / cfg.perRow)
+      } else {
+        // 不播进场时：负 delay 让画面一开始就有胶囊在路上
+        launch(item, duration, -duration * ((i / cfg.perRow + cfg.rows[rowIndex].phase) % 1))
+      }
     })
   })
 }
@@ -848,14 +887,14 @@ function shakeInCycle(begin, span) {
   ]
 }
 
-function buildBoxes() {
+function buildBoxes({ withIntro }) {
   // 四个盒子共用一个 4.6 秒的周期，依次各抖一下
   const cfg = CONFIG.rhythm
   const cycle = cfg.boxCycle
   cfg.boxOrder.forEach((boxId, turn) => {
     track("boxes", $(`[data-box="${boxId}"]`).animate(
       shakeInCycle((turn * cfg.boxStep) / cycle, CONFIG.shake.duration / cycle),
-      { duration: cycle, iterations: Infinity, delay: cfg.boxFirstDelay },
+      { duration: cycle, iterations: Infinity, delay: withIntro ? CONFIG.intro.loopsAt : cfg.boxFirstDelay },
     ))
   })
 }
@@ -920,6 +959,64 @@ function buildSweep() {
 }
 
 /* ============================================================
+ * 0. 进场编排（标题 → 设备浮起 → 盲盒落入 → 按钮长出）
+ *    每一段只动一个东西的一个动作；位移走长曲线，淡入自己 0.3 秒线性跑完
+ * ============================================================ */
+function buildIntro() {
+  const cfg = CONFIG.intro
+  const once = (el, frames, timing) => {
+    if (!el) return
+    const animation = track("intro", el.animate(frames, { fill: "backwards", ...timing }))
+    animation.onfinish = () => registry.intro.delete(animation)
+  }
+  /** 位移 / 缩放一条轨，淡入另一条轨 */
+  const enter = (el, from, to, { delay, duration, easing = EASE.power3Out, fade = 300 }) => {
+    once(el, [{ transform: from }, { transform: to }], { delay, duration, easing })
+    once(el, [{ opacity: 0 }, { opacity: 1 }], { delay, duration: fade, easing: "linear" })
+  }
+
+  // 标题从上方落定
+  enter($(".title-wrap"), `translateY(${-cfg.titleDrop}px)`, "translateY(0)", { delay: cfg.titleAt, duration: 800 })
+
+  // 标题落定后闪电“通电”：闪两下才稳定亮起
+  $$('[data-light="bolt"]').forEach((el, i) => {
+    once(el, [
+      { opacity: 0, offset: 0 },
+      { opacity: 1, offset: 0.2 },
+      { opacity: 0.15, offset: 0.4 },
+      { opacity: 1, offset: 0.6 },
+      { opacity: 0.5, offset: 0.8 },
+      { opacity: 1, offset: 1 },
+    ], { delay: cfg.boltAt + i * 90, duration: 480 })
+  })
+
+  cfg.deviceOrder.forEach((devId, turn) => {
+    const deviceAt = cfg.deviceAt + turn * cfg.deviceStagger
+    const boxAt = deviceAt + cfg.boxAfter
+    const pillAt = boxAt + cfg.pillAfter
+    const drop = devId === 3 ? cfg.boxDrop / 2 : cfg.boxDrop
+
+    // 设备从下方浮起
+    enter($(`.dev-body[data-dev="${devId}"]`), `translateY(${cfg.deviceRise}px)`, "translateY(0)", { delay: deviceAt, duration: 800 })
+    // 盲盒从上方落入，略微冲过头再回来
+    enter($(`[data-box="${devId}"]`), `translateY(${-drop}px)`, "translateY(0)", { delay: boxAt, duration: cfg.boxDuration, easing: EASE.backOut, fade: 180 })
+    // 盲盒落到位的那一刻，盒底的光放大一下
+    once($(`[data-flare="${devId}"]`), [
+      { transform: "scale(1)" },
+      { transform: `scale(${cfg.flareScale})`, offset: 0.35 },
+      { transform: "scale(1)" },
+    ], { delay: boxAt + cfg.boxDuration * 0.7, duration: 450, easing: "ease-out" })
+    // 按钮从 0.9 长到 1
+    enter($(`.pill[data-dev="${devId}"]`), "scale(0.9)", "scale(1)", { delay: pillAt, duration: 300 })
+  })
+
+  // 主盲盒旁的两颗星光等盲盒落定才出现
+  $$(".box-spark").forEach((el) => {
+    once(el, [{ opacity: 0 }, { opacity: 1 }], { delay: cfg.deviceAt + cfg.boxAfter + cfg.boxDuration, duration: 300, easing: "linear" })
+  })
+}
+
+/* ============================================================
  * 预览控制：播放 / 暂停 / 重播 / 速度 / 四个开关
  * ============================================================ */
 const builders = { lights: buildLights, ticker: buildTicker, boxes: buildBoxes, sweep: buildSweep }
@@ -929,9 +1026,9 @@ function clearGroup(group) {
   registry[group].clear()
 }
 
-function restartGroup(group) {
+function restartGroup(group, withIntro = false) {
   clearGroup(group)
-  if (state.enabled[group]) builders[group]()
+  if (state.enabled[group]) builders[group]({ withIntro })
 }
 
 function setPlaying(playing) {
@@ -940,9 +1037,13 @@ function setPlaying(playing) {
   document.getElementById("btnPlay").textContent = playing ? "暂停" : "播放"
 }
 
-/** 全部从头再来 */
+/** 全部从头再来，并重新播进场 */
 function restartAll() {
-  Object.keys(builders).forEach((group) => restartGroup(group))
+  const withIntro = !state.reducedMotion
+  clearGroup("intro")
+  Object.keys(builders).forEach((group) => restartGroup(group, withIntro))
+  // 进场最后建立：同一个元素上后建立的动画优先，进场播完才轮到循环
+  if (withIntro) buildIntro()
 }
 
 function replay() {
@@ -974,7 +1075,7 @@ function init() {
   fit()
   window.addEventListener("resize", fit)
 
-  // 用户开了“减少动态效果”→ 默认停在第一帧，要看再手动播放
+  // 用户开了“减少动态效果”→ 不播进场，循环默认停在第一帧，要看再手动播放
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     state.reducedMotion = true
     state.playing = false
