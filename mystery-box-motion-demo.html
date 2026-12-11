@@ -618,9 +618,7 @@ body {
     <header><h2>优化版改了什么</h2></header>
     <ul>
       <li><b>加了进场</b>（点「重播」再看）：标题落下、闪电通电 → 四台设备依次浮起 → 盲盒从上方落入 → 按钮长出 → 播报才开始。约 2.5 秒，每一拍只有一个东西在动</li>
-      <li><b>抖动与扫光合成一条接力</b>：盲盒晃一下 → 它自己的按钮扫一圈 → 换下一台。原版是 4 个盒子 + 4 个按钮各跑各的，同时有好几处在抢视线</li>
-      <li><b>主次分开</b>：₱50,000 的主盲盒幅度大一级，盒底的光跟着亮一下；其余三个收小</li>
-      <li><b>扫光有快慢</b>：长边慢慢走、绕过两端圆角时甩过去，不再是匀速转圈</li>
+      <li><b>主次分开</b>：₱50,000 的主盲盒幅度大一级；盒子抖的时候盒底的光跟着亮一下。抖动与扫光的节奏<b>与原版相同</b></li>
       <li><b>播报有前后层次</b>：上行慢、下行快；开场画面先空着，再陆续从右侧进入</li>
       <li><b>能点</b>：按钮按下会内缩、电脑上移入微亮；点盲盒或按钮，那一台会立刻晃 + 扫一圈</li>
     </ul>
@@ -644,14 +642,14 @@ body {
   <section class="card">
     <header><h2>3 · 盲盒抖动</h2><button type="button" class="switch" role="switch" aria-checked="true" data-toggle="boxes" aria-label="开关"></button></header>
     <ul class="only-original"><li>顺序：橙黄 → 蓝 → 紫 → 绿，<b>前一个抖完才轮到下一个</b></li><li>单次 0.62 秒：左右转 −5° / 4° / −3° / 1.5° 逐次减弱，同时上移最多 3px，结束回原位</li><li>每个盒子每 <b>4.6 秒</b>抖一次，其余时间静止</li><li>以盒底为轴，不改大小与朝向</li></ul>
-    <ul class="only-optimized"><li>接力：每台设备占 <b>1.9 秒</b>（盒子抖 0.62 秒 → 按钮扫光 → 交棒），一轮 7.6 秒</li><li>主盲盒幅度 ×1.45（约 ±7°、上移 4px），其余维持 ±5° / 3px</li><li>抖动动作本身与原版相同，仍以盒底为轴、不改大小</li><li>点盲盒可立刻触发，连点会从头重来</li></ul>
+    <ul class="only-optimized"><li>顺序与节奏<b>与原版相同</b>：橙黄 → 蓝 → 紫 → 绿，每个盒子每 4.6 秒抖一次</li><li>主盲盒幅度 ×1.45（约 ±7°、上移 4px），其余维持 ±5° / 3px</li><li>盒子抖的时候，盒底的光放大一下再收回</li><li>点盲盒可立刻触发，连点会从头重来</li></ul>
   </section>
 
   
   <section class="card">
     <header><h2>4 · 按钮描边扫光</h2><button type="button" class="switch" role="switch" aria-checked="true" data-toggle="sweep" aria-label="开关"></button></header>
     <ul class="only-original"><li>一段带拖尾的高光沿描边<b>顺时针匀速走一圈</b>（约 2.2 秒），结束前淡出</li><li>周期 3.6 秒，走完休息约 1.4 秒</li><li>四个按钮各错开约 1 秒启动</li><li>高光只出现在描边上，按钮底色与文字不变亮</li></ul>
-    <ul class="only-optimized"><li>不再各自循环：盒子开始抖 <b>0.32 秒后</b>，它的按钮才扫一圈（1.35 秒）</li><li>一圈之内有快慢：<b>长边慢、圆角快</b></li><li>同一时间只有一个按钮在扫</li><li>按钮按下内缩到 0.97（按下 0.1 秒、放开 0.2 秒），电脑上移入亮度 +12%</li></ul>
+    <ul class="only-optimized"><li>扫光<b>与原版相同</b>：四个按钮各自循环、匀速走一圈、错开启动</li><li>按钮按下内缩到 0.97（按下 0.1 秒、放开 0.2 秒），电脑上移入亮度 +12%</li><li>点盲盒或按钮，那一台会立刻晃一下 + 多扫一圈</li></ul>
   </section>
 
   <p class="note"><b>给前端：</b>所有动效只动 transform 与 opacity，用关键帧交给浏览器播放，没有逐帧 JS。进场用 0.8 秒长尾曲线、淡入单独 0.3 秒；所有参数集中在脚本顶部的 CONFIG。</p>
@@ -718,7 +716,7 @@ const CONFIG = {
     lift:   [0, -3, -1, -2, 0, 0],    // 同时的上下位移（px），负值向上
   },
 
-  /* ---------- 原版：抖动与扫光各跑各的 ---------- */
+  /* ---------- 抖动与扫光的循环节奏（两版相同） ---------- */
   original: {
     boxOrder: [1, 2, 4, 3],   // 橙黄(1) → 蓝(2) → 紫(4) → 绿(3)，数字是设计稿图层组编号
     boxCycle: 4600,           // 四个盒子抖完 + 休息的一整轮（ms）
@@ -729,15 +727,12 @@ const CONFIG = {
     sweepStagger: 0.27,       // 相邻按钮错开 0.27 个周期
   },
 
-  /* ---------- 优化版：一条接力，每一刻只有一台设备在动 ---------- */
-  relay: {
-    order: [1, 2, 4, 3],      // 接力顺序，同上
-    slot: 1900,               // 每台设备占用的时长（ms）：盒子抖 → 按钮扫一圈 → 交棒
-    sweepAt: 320,             // 盒子开始抖之后多久，它的按钮开始扫光（ms）
-    sweepLap: 1350,           // 扫一圈的时长（ms）
+  /* ---------- 优化版：在原版节奏上加的主次 ---------- */
+  optimized: {
     heroBoost: 1.45,          // 主盲盒（1 号）抖动幅度是其余的 1.45 倍
     flareScale: 1.7,          // 盒子抖的时候，盒底那团光放大到 1.7 倍再收回
-    afterIntro: 2700,         // 进场编排开始后多久，接力才起跑（ms）
+    afterIntro: 2500,         // 进场编排开始后多久，盲盒才开始第一轮抖动（ms）
+    pokeLap: 1400,            // 点击触发的那一圈扫光时长（ms）
   },
 
   /* ---------- 优化版：进场编排（只播一次，重播可再看） ---------- */
@@ -922,36 +917,28 @@ function shakeInCycle(begin, span, boost) {
 function buildBoxes({ withIntro }) {
   const duration = CONFIG.shake.duration
 
-  if (state.mode === "original") {
-    // 原版：四个盒子共用一个 4.6 秒的周期，依次各抖一下，幅度相同
-    const cfg = CONFIG.original
-    cfg.boxOrder.forEach((boxId, turn) => {
-      const el = $(`[data-box="${boxId}"]`)
-      const frames = shakeInCycle((turn * cfg.boxStep) / cfg.boxCycle, duration / cfg.boxCycle, 1)
-      track("boxes", el.animate(frames, { duration: cfg.boxCycle, iterations: Infinity, delay: cfg.boxFirstDelay }))
-    })
-    return
-  }
-
-  // 优化版：接力。轮到哪台，哪台的盒子抖，盒底的光同时放大一下
-  const cfg = CONFIG.relay
-  const cycle = cfg.slot * cfg.order.length
-  const delay = withIntro ? cfg.afterIntro : 300
-  cfg.order.forEach((boxId, turn) => {
-    const begin = (turn * cfg.slot) / cycle
+  // 两版节奏相同：四个盒子共用一个 4.6 秒的周期，依次各抖一下
+  const cfg = CONFIG.original
+  const optimized = state.mode === "optimized"
+  const cycle = cfg.boxCycle
+  const delay = optimized && withIntro ? CONFIG.optimized.afterIntro : cfg.boxFirstDelay
+  cfg.boxOrder.forEach((boxId, turn) => {
+    const begin = (turn * cfg.boxStep) / cycle
     const span = duration / cycle
-    const boost = boxId === 1 ? cfg.heroBoost : 1
+    // 优化版：主盲盒幅度大一级
+    const boost = optimized && boxId === 1 ? CONFIG.optimized.heroBoost : 1
     track("boxes", $(`[data-box="${boxId}"]`).animate(
       shakeInCycle(begin, span, boost),
       { duration: cycle, iterations: Infinity, delay },
     ))
-    const flare = $(`[data-flare="${boxId}"]`)
+    // 优化版：盒子抖的同时，盒底的光放大一下
+    const flare = optimized && $(`[data-flare="${boxId}"]`)
     if (!flare) return
     track("boxes", flare.animate(
       [
         ...(begin > 0 ? [{ transform: "scale(1)", offset: 0 }] : []),
         { transform: "scale(1)", offset: begin, easing: EASE.power3Out },
-        { transform: `scale(${cfg.flareScale})`, offset: begin + span * 0.3, easing: "ease-in-out" },
+        { transform: `scale(${CONFIG.optimized.flareScale})`, offset: begin + span * 0.3, easing: "ease-in-out" },
         { transform: "scale(1)", offset: begin + span },
         { transform: "scale(1)", offset: 1 },
       ],
@@ -980,36 +967,17 @@ function angleOnPill(w, h, t) {
   return deg < 0 ? deg + 360 : deg
 }
 
-/**
- * 优化版的节奏：长边中段慢慢爬、绕过两端圆角时甩过去。
- * 做法是借一根很长的胶囊（448×58）：光在它上面等角速度转时，时间 t 走到周长的几成，
- * 我们的按钮就在同一时刻走到自己周长的同样几成。
- */
-const PACE_TABLE = Array.from({ length: 2001 }, (_, i) => (i === 2000 ? 360 : angleOnPill(448, 58, i / 2000)))
-function pacedFraction(t) {
-  const target = t * 360
-  let lo = 0
-  let hi = PACE_TABLE.length - 1
-  while (hi - lo > 1) {
-    const mid = (lo + hi) >> 1
-    if (PACE_TABLE[mid] < target) lo = mid
-    else hi = mid
-  }
-  return hi / (PACE_TABLE.length - 1)
-}
-
 const spin = (deg) => `translate(-50%, -50%) rotate(${deg}deg)`
 
-/** 一圈的旋转关键帧，排在周期的 [begin, begin + span] 这一段；paced 决定用匀速还是“慢爬甩角” */
-function lapFrames(pill, begin, span, paced) {
+/** 匀速走一圈的旋转关键帧，排在周期的 [begin, begin + span] 这一段 */
+function lapFrames(pill, begin, span) {
   const w = pill.offsetWidth
   const h = pill.offsetHeight
   const steps = CONFIG.sweepSteps
   const frames = begin > 0 ? [{ transform: spin(0), offset: 0 }] : []
   for (let s = 0; s <= steps; s++) {
     const t = s / steps
-    const fraction = paced ? pacedFraction(t) : t
-    frames.push({ transform: spin(s === steps ? 360 : angleOnPill(w, h, fraction)), offset: begin + t * span })
+    frames.push({ transform: spin(s === steps ? 360 : angleOnPill(w, h, t)), offset: begin + t * span })
   }
   if (begin + span < 1) frames.push({ transform: spin(360), offset: 1 })
   return frames
@@ -1027,30 +995,14 @@ function fadeFrames(begin, span, fadeIn, fadeOut) {
   ]
 }
 
-function buildSweep({ withIntro }) {
-  if (state.mode === "original") {
-    // 原版：四个按钮各自循环，匀速走一圈，错开启动
-    const cfg = CONFIG.original
-    $$(".pill").forEach((pill, i) => {
-      const ring = pill.querySelector(".pill-ring")
-      const timing = { duration: cfg.sweepCycle, iterations: Infinity, delay: -cfg.sweepCycle * ((i * cfg.sweepStagger) % 1) }
-      track("sweep", ring.firstElementChild.animate(lapFrames(pill, 0, cfg.sweepLap, false), timing))
-      track("sweep", ring.animate(fadeFrames(0, cfg.sweepLap, 0.1, 0.2), timing))
-    })
-    return
-  }
-
-  // 优化版：接力。盒子抖完紧接着它自己的按钮扫一圈
-  const cfg = CONFIG.relay
-  const cycle = cfg.slot * cfg.order.length
-  const timing = { duration: cycle, iterations: Infinity, delay: withIntro ? cfg.afterIntro : 300 }
-  cfg.order.forEach((devId, turn) => {
-    const pill = $(`.pill[data-dev="${devId}"]`)
+function buildSweep() {
+  // 两版相同：四个按钮各自循环，匀速走一圈，错开启动
+  const cfg = CONFIG.original
+  $$(".pill").forEach((pill, i) => {
     const ring = pill.querySelector(".pill-ring")
-    const begin = (turn * cfg.slot + cfg.sweepAt) / cycle
-    const span = cfg.sweepLap / cycle
-    track("sweep", ring.firstElementChild.animate(lapFrames(pill, begin, span, true), timing))
-    track("sweep", ring.animate(fadeFrames(begin, span, 0.1, 0.22), timing))
+    const timing = { duration: cfg.sweepCycle, iterations: Infinity, delay: -cfg.sweepCycle * ((i * cfg.sweepStagger) % 1) }
+    track("sweep", ring.firstElementChild.animate(lapFrames(pill, 0, cfg.sweepLap), timing))
+    track("sweep", ring.animate(fadeFrames(0, cfg.sweepLap, 0.1, 0.2), timing))
   })
 }
 
@@ -1095,7 +1047,7 @@ function buildIntro() {
     // 盲盒落到位的那一刻，盒底的光放大一下
     once($(`[data-flare="${devId}"]`), [
       { transform: "scale(1)" },
-      { transform: `scale(${CONFIG.relay.flareScale})`, offset: 0.35 },
+      { transform: `scale(${CONFIG.optimized.flareScale})`, offset: 0.35 },
       { transform: "scale(1)" },
     ], { delay: boxAt + cfg.boxDuration * 0.7, duration: 450, easing: "ease-out" })
     // 按钮从 0.9 长到 1
@@ -1121,15 +1073,15 @@ function poke(devId) {
   const last = shake.rotate.length - 1
   if (state.enabled.boxes) {
     list.push(trackOnce("boxes", $(`[data-box="${devId}"]`).animate(
-      shake.rotate.map((_, i) => ({ transform: shakePose(i, CONFIG.relay.heroBoost), offset: i / last, easing: "ease-in-out" })),
+      shake.rotate.map((_, i) => ({ transform: shakePose(i, CONFIG.optimized.heroBoost), offset: i / last, easing: "ease-in-out" })),
       { duration: shake.duration },
     )))
   }
   if (state.enabled.sweep) {
     const pill = $(`.pill[data-dev="${devId}"]`)
     const ring = pill.querySelector(".pill-ring")
-    const timing = { duration: CONFIG.relay.sweepLap, delay: 120 }
-    list.push(trackOnce("sweep", ring.firstElementChild.animate(lapFrames(pill, 0, 1, true), timing)))
+    const timing = { duration: CONFIG.optimized.pokeLap, delay: 120 }
+    list.push(trackOnce("sweep", ring.firstElementChild.animate(lapFrames(pill, 0, 1), timing)))
     list.push(trackOnce("sweep", ring.animate(fadeFrames(0, 1, 0.1, 0.22), timing)))
   }
   pokeAnimations.set(devId, list)
