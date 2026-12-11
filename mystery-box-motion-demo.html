@@ -114,24 +114,7 @@
   transform: translate(-50%, -50%);
 }
 
-/* ========== 优化版：按钮互动回馈 ========== */
-body[data-mode="optimized"] .pill,
-body[data-mode="optimized"] [data-box] { cursor: pointer; }
-/* 放开 0.2 秒回弹；用独立的 scale 属性，不跟进场的 transform 抢 */
-body[data-mode="optimized"] .pill { transition: scale 0.2s ease-out, filter 0.2s ease-out; }
-/* 按下 0.1 秒内缩到 0.97 */
-body[data-mode="optimized"] .pill.is-press { scale: 0.97; transition-duration: 0.1s; }
-/* 只有鼠标才有移入微亮，触屏不触发 */
-@media (hover: hover) and (pointer: fine) {
-  body[data-mode="optimized"] .pill:hover { filter: brightness(1.12); }
-}
-
 /* ========== 预览页外壳（与活动页无关） ========== */
-body[data-mode="original"] .only-optimized,
-body[data-mode="optimized"] .only-original { display: none; }
-.modeSeg { display: flex; gap: 6px; padding: 4px; margin-bottom: 12px; background: rgb(255 255 255 / 6%); border-radius: 12px; }
-.modeSeg .btn { flex: 1; background: transparent; border-color: transparent; }
-.card--hl { background: rgb(59 107 255 / 14%); border-color: rgb(96 140 255 / 40%); }
 html, body { height: 100%; }
 body {
   margin: 0;
@@ -329,43 +312,43 @@ body {
       </div>
       
 <div class="absolute flex items-center justify-center h-[14.164px] left-[246.99px] top-[159.07px] w-[21.904px]">
-  <div class="flex-none rotate-[-35.17deg] scale-y-87 skew-x-30"><div class="bg-[#23e0fe] h-[5.785px] relative shadow-[0px_1px_1px_0px_#00000033] w-[20.373px]"></div></div>
+  <div class="flex-none rotate-[-35.17deg] scale-y-87 skew-x-30"><div data-stripe="1" data-x="246.99" class="bg-[#23e0fe] h-[5.785px] relative shadow-[0px_1px_1px_0px_#00000033] w-[20.373px]"></div></div>
 </div>
       
 <div class="absolute flex items-center justify-center h-[14.164px] left-[264.24px] top-[168.63px] w-[21.904px]">
-  <div class="flex-none rotate-[-35.17deg] scale-y-87 skew-x-30"><div class="bg-[#b672fe] h-[5.785px] relative shadow-[0px_1px_1px_0px_#00000033] w-[20.373px]"></div></div>
+  <div class="flex-none rotate-[-35.17deg] scale-y-87 skew-x-30"><div data-stripe="1" data-x="264.24" class="bg-[#b672fe] h-[5.785px] relative shadow-[0px_1px_1px_0px_#00000033] w-[20.373px]"></div></div>
 </div>
       
 <div class="absolute flex items-center justify-center h-[14.164px] left-[256.12px] top-[163.84px] w-[21.904px]">
-  <div class="flex-none rotate-[-35.17deg] scale-y-87 skew-x-30"><div class="bg-[#23e0fe] h-[5.785px] relative shadow-[0px_1px_1px_0px_#00000033] w-[20.373px]"></div></div>
+  <div class="flex-none rotate-[-35.17deg] scale-y-87 skew-x-30"><div data-stripe="1" data-x="256.12" class="bg-[#23e0fe] h-[5.785px] relative shadow-[0px_1px_1px_0px_#00000033] w-[20.373px]"></div></div>
 </div>
       
 <div class="absolute flex items-center justify-center h-[14.047px] left-[298.58px] top-[292.17px] w-[21.998px]">
-  <div class="flex-none rotate-[34.59deg] scale-y-87 -skew-x-30"><div class="bg-[#23e0fe] h-[5.785px] relative shadow-[0px_1px_1px_0px_#00000033] w-[20.373px]"></div></div>
+  <div class="flex-none rotate-[34.59deg] scale-y-87 -skew-x-30"><div data-stripe="2" data-x="298.58" class="bg-[#23e0fe] h-[5.785px] relative shadow-[0px_1px_1px_0px_#00000033] w-[20.373px]"></div></div>
 </div>
       
 <div class="absolute flex items-center justify-center h-[14.047px] left-[281.01px] top-[301.69px] w-[21.998px]">
-  <div class="flex-none rotate-[34.59deg] scale-y-87 -skew-x-30"><div class="bg-[#b672fe] h-[5.785px] relative shadow-[0px_1px_1px_0px_#00000033] w-[20.373px]"></div></div>
+  <div class="flex-none rotate-[34.59deg] scale-y-87 -skew-x-30"><div data-stripe="2" data-x="281.01" class="bg-[#b672fe] h-[5.785px] relative shadow-[0px_1px_1px_0px_#00000033] w-[20.373px]"></div></div>
 </div>
       
 <div class="absolute flex items-center justify-center h-[14.047px] left-[289.09px] top-[296.82px] w-[21.998px]">
-  <div class="flex-none rotate-[34.59deg] scale-y-87 -skew-x-30"><div class="bg-[#23e0fe] h-[5.785px] relative shadow-[0px_1px_1px_0px_#00000033] w-[20.373px]"></div></div>
+  <div class="flex-none rotate-[34.59deg] scale-y-87 -skew-x-30"><div data-stripe="2" data-x="289.09" class="bg-[#23e0fe] h-[5.785px] relative shadow-[0px_1px_1px_0px_#00000033] w-[20.373px]"></div></div>
 </div>
       
 <div class="absolute flex items-center justify-center h-[13.957px] left-[69.97px] top-[314.06px] w-[22.067px]">
-  <div class="flex-none rotate-[-34.14deg] scale-y-87 skew-x-30"><div class="bg-[#23e0fe] h-[5.785px] relative shadow-[0px_1px_1px_0px_#00000033] w-[20.373px]"></div></div>
+  <div class="flex-none rotate-[-34.14deg] scale-y-87 skew-x-30"><div data-stripe="3" data-x="69.97" class="bg-[#23e0fe] h-[5.785px] relative shadow-[0px_1px_1px_0px_#00000033] w-[20.373px]"></div></div>
 </div>
       
 <div class="absolute flex items-center justify-center h-[13.957px] left-[87.05px] top-[323.92px] w-[22.067px]">
-  <div class="flex-none rotate-[-34.14deg] scale-y-87 skew-x-30"><div class="bg-[#23e0fe] h-[5.785px] relative shadow-[0px_1px_1px_0px_#00000033] w-[20.373px]"></div></div>
+  <div class="flex-none rotate-[-34.14deg] scale-y-87 skew-x-30"><div data-stripe="3" data-x="87.05" class="bg-[#23e0fe] h-[5.785px] relative shadow-[0px_1px_1px_0px_#00000033] w-[20.373px]"></div></div>
 </div>
       
 <div class="absolute flex items-center justify-center h-[13.957px] left-[96.1px] top-[329.85px] w-[22.067px]">
-  <div class="flex-none rotate-[-34.14deg] scale-y-87 skew-x-30"><div class="bg-[#b672fe] h-[5.785px] relative shadow-[0px_1px_1px_0px_#00000033] w-[20.373px]"></div></div>
+  <div class="flex-none rotate-[-34.14deg] scale-y-87 skew-x-30"><div data-stripe="3" data-x="96.1" class="bg-[#b672fe] h-[5.785px] relative shadow-[0px_1px_1px_0px_#00000033] w-[20.373px]"></div></div>
 </div>
       
 <div class="absolute flex items-center justify-center h-[13.957px] left-[79.01px] top-[318.99px] w-[22.067px]">
-  <div class="flex-none rotate-[-34.14deg] scale-y-87 skew-x-30"><div class="bg-[#23e0fe] h-[5.785px] relative shadow-[0px_1px_1px_0px_#00000033] w-[20.373px]"></div></div>
+  <div class="flex-none rotate-[-34.14deg] scale-y-87 skew-x-30"><div data-stripe="3" data-x="79.01" class="bg-[#23e0fe] h-[5.785px] relative shadow-[0px_1px_1px_0px_#00000033] w-[20.373px]"></div></div>
 </div>
     </div>
 
@@ -598,12 +581,8 @@ body {
   
 <aside class="panel">
   <h1>MysteryBox 动效预览</h1>
-  <p class="sub">画面按设计稿图层 1:1 搭建。可在「设计师原版」与「优化版」之间切换对比，四组动效可单独开关。</p>
-  <div id="rmHint">系统已开启「减少动态效果」，不播进场，循环动效默认停在第一帧。点「播放」可手动查看。</div>
-  <div class="modeSeg">
-    <button type="button" class="btn" data-mode-btn="original" aria-pressed="false">设计师原版</button>
-    <button type="button" class="btn" data-mode-btn="optimized" aria-pressed="true">优化版</button>
-  </div>
+  <p class="sub">画面按设计稿图层 1:1 搭建，四组动效叠在上面，可单独开关检查。</p>
+  <div id="rmHint">系统已开启「减少动态效果」，动效默认停在第一帧。点「播放」可手动查看。</div>
   <div class="ctrls">
     <button type="button" class="btn btn--main" id="btnPlay">暂停</button>
     <button type="button" class="btn" id="btnReplay">重播</button>
@@ -614,63 +593,59 @@ body {
     </div>
   </div>
 
-  <section class="card card--hl only-optimized">
-    <header><h2>优化版改了什么</h2></header>
+  <section class="card">
+    <header><h2>1 · 灯光氛围</h2><button type="button" class="switch" role="switch" aria-checked="true" data-toggle="lights" aria-label="开关"></button></header>
     <ul>
-      <li><b>加了进场</b>（点「重播」再看）：标题落下、闪电通电 → 四台设备依次浮起 → 盲盒从上方落入 → 按钮长出 → 播报才开始。约 2.5 秒，每一拍只有一个东西在动</li>
-      <li><b>主次分开</b>：₱50,000 的主盲盒幅度大一级；盒子抖的时候盒底的光跟着亮一下。抖动与扫光的节奏<b>与原版相同</b></li>
-      <li><b>播报有前后层次</b>：上行慢、下行快；开场画面先空着，再陆续从右侧进入</li>
-      <li><b>能点</b>：按钮按下会内缩、电脑上移入微亮；点盲盒或按钮，那一台会立刻晃 + 扫一圈</li>
+      <li>左右两道舞台光束：以灯源为轴<b>左右摇摆 ±7°</b>，单程 3.1 / 4.3 秒，两道不同步</li>
+      <li>舞台光束、设备光晕、地平线辉光：各自缓慢<b>明暗呼吸</b>，单程 1.9–4.2 秒</li>
+      <li>星光：变暗同时略微缩小（到 80%）；标题闪电：每 3.7–5.9 秒快速暗两下</li>
+      <li>每盏灯周期与起点都不同，不会同时变化；只改各自透明度，文字与按钮不受影响</li>
     </ul>
   </section>
 
-  
-  <section class="card">
-    <header><h2>1 · 灯光氛围</h2><button type="button" class="switch" role="switch" aria-checked="true" data-toggle="lights" aria-label="开关"></button></header>
-    <ul class="only-original"><li>左右两道舞台光束：以灯源为轴<b>左右摇摆 ±7°</b>，单程 3.1 / 4.3 秒，两道不同步</li><li>舞台光束、设备光晕、地平线辉光：各自缓慢<b>明暗呼吸</b>，单程 1.9–4.2 秒</li><li>星光：变暗同时略微缩小（到 80%）；标题闪电：每 3.7–5.9 秒快速暗两下</li><li>每盏灯周期与起点都不同，不会同时变化；只改各自透明度，文字与按钮不受影响</li></ul>
-    <ul class="only-optimized"><li>常驻部分与原版相同：两道光束左右摇摆 ±7°，各盏灯各自明暗呼吸、互不同步</li><li>新增：进场时标题闪电<b>闪两下才亮稳</b>；盲盒落定与轮到它抖时，盒底的光<b>放大一下</b></li></ul>
-  </section>
-
-  
   <section class="card">
     <header><h2>2 · 中奖播报</h2><button type="button" class="switch" role="switch" aria-checked="true" data-toggle="ticker" aria-label="开关"></button></header>
-    <ul class="only-original"><li>两行，每行 3 条，间距 30px；从右侧进入，<b>匀速 42px/秒</b>向左</li><li>走到左侧（左缘 x=28 → −64）<b>边走边淡出</b></li><li>上下两行错开；每条走完一趟换下一条文案再出发</li><li>播报从橙黄盲盒<b>后面</b>经过，不挡盲盒、标题与按钮</li></ul>
-    <ul class="only-optimized"><li>上行 <b>34px/秒</b>、下行 <b>46px/秒</b>，两行不同速，读成前后两层</li><li>进场第 1.7 秒起才陆续从右侧进入，不跟设备登场抢戏</li><li>淡出位置、间距、层级与原版相同</li></ul>
+    <ul>
+      <li>两行，每行 3 条，间距 30px；从右侧进入，<b>匀速 42px/秒</b>向左</li>
+      <li>走到左侧（左缘 x=28 → −64）<b>边走边淡出</b></li>
+      <li>上下两行错开；每条走完一趟换下一条文案再出发</li>
+      <li>播报从橙黄盲盒<b>后面</b>经过，不挡盲盒、标题与按钮</li>
+    </ul>
   </section>
 
-  
   <section class="card">
     <header><h2>3 · 盲盒抖动</h2><button type="button" class="switch" role="switch" aria-checked="true" data-toggle="boxes" aria-label="开关"></button></header>
-    <ul class="only-original"><li>顺序：橙黄 → 蓝 → 紫 → 绿，<b>前一个抖完才轮到下一个</b></li><li>单次 0.62 秒：左右转 −5° / 4° / −3° / 1.5° 逐次减弱，同时上移最多 3px，结束回原位</li><li>每个盒子每 <b>4.6 秒</b>抖一次，其余时间静止</li><li>以盒底为轴，不改大小与朝向</li></ul>
-    <ul class="only-optimized"><li>顺序与节奏<b>与原版相同</b>：橙黄 → 蓝 → 紫 → 绿，每个盒子每 4.6 秒抖一次</li><li>主盲盒幅度 ×1.45（约 ±7°、上移 4px），其余维持 ±5° / 3px</li><li>盒子抖的时候，盒底的光放大一下再收回</li><li>点盲盒可立刻触发，连点会从头重来</li></ul>
+    <ul>
+      <li>顺序：橙黄 → 蓝 → 紫 → 绿，<b>前一个抖完才轮到下一个</b></li>
+      <li>单次 0.62 秒：左右转 −5° / 4° / −3° / 1.5° 逐次减弱，同时上移最多 3px，结束回原位</li>
+      <li>每个盒子每 <b>4.6 秒</b>抖一次，其余时间静止</li>
+      <li>以盒底为轴，不改大小与朝向</li>
+    </ul>
   </section>
 
-  
   <section class="card">
     <header><h2>4 · 按钮描边扫光</h2><button type="button" class="switch" role="switch" aria-checked="true" data-toggle="sweep" aria-label="开关"></button></header>
-    <ul class="only-original"><li>一段带拖尾的高光沿描边<b>顺时针匀速走一圈</b>（约 2.2 秒），结束前淡出</li><li>周期 3.6 秒，走完休息约 1.4 秒</li><li>四个按钮各错开约 1 秒启动</li><li>高光只出现在描边上，按钮底色与文字不变亮</li></ul>
-    <ul class="only-optimized"><li>扫光<b>与原版相同</b>：四个按钮各自循环、匀速走一圈、错开启动</li><li>按钮按下内缩到 0.97（按下 0.1 秒、放开 0.2 秒），电脑上移入亮度 +12%</li><li>点盲盒或按钮，那一台会立刻晃一下 + 多扫一圈</li></ul>
+    <ul>
+      <li>一段带拖尾的高光沿 2px 描边<b>顺时针走一圈</b>（约 2.2 秒），结束前淡出</li>
+      <li>周期 3.6 秒，走完休息约 1.4 秒</li>
+      <li>四个按钮各错开约 1 秒启动</li>
+      <li>高光只出现在描边上，按钮底色与文字不变亮</li>
+    </ul>
   </section>
 
-  <p class="note"><b>给前端：</b>所有动效只动 transform 与 opacity，用关键帧交给浏览器播放，没有逐帧 JS。进场用 0.8 秒长尾曲线、淡入单独 0.3 秒；所有参数集中在脚本顶部的 CONFIG。</p>
+  <p class="note"><b>给前端：</b>四组动效只动 transform 与 opacity，用关键帧交给浏览器播放（CSS keyframes 或 element.animate 均可照搬），没有逐帧 JS。所有参数集中在脚本顶部的 CONFIG。</p>
 </aside>
 </div>
 <script>
 /* ============================================================
- * MysteryBox 动效预览（设计师原版 / 优化版 可切换）
+ * MysteryBox 动效预览
  * 所有动画只动 transform / opacity，由浏览器原生的
  * element.animate()（Web Animations）播放，没有逐帧 JS 循环。
  * 调参只改下面 CONFIG。
  * ============================================================ */
 
-/** 进场曲线：前段快、长尾落定 */
-const EASE = {
-  power3Out: "cubic-bezier(0.165, 0.84, 0.44, 1)",
-  backOut: "cubic-bezier(0.175, 0.885, 0.32, 1.275)", // 略微冲过头再回来
-}
-
 const CONFIG = {
-  /* ---------- 1. 灯光氛围（两版相同） ---------- */
+  /* ---------- 1. 灯光氛围 ---------- */
   lights: {
     // 呼吸：亮度在 [最暗, 最亮] 之间来回，period 是暗到亮单程时长（ms）
     beam:    { lo: 0.38, hi: 0.78, period: [2600, 3400] }, // 左右两道舞台光束，周期不同所以永不同步
@@ -688,13 +663,12 @@ const CONFIG = {
 
   /* ---------- 2. 中奖播报 ---------- */
   ticker: {
-    // 两行：top 是设计稿里的位置（px，相对活动区）；phase 是原版起跑时这一行已经走了一趟的几成
+    // 两行：top 是设计稿里的位置（px，相对活动区）；phase 是起跑时这一行已经走了一趟的几成
     rows: [{ top: 117, phase: 0.034 }, { top: 146, phase: 0.144 }],
     perRow: 3,          // 每行同时在跑的胶囊数
     gap: 30,            // 同一行相邻胶囊的间距（px）
     width: 204,         // 胶囊宽（px）
-    // 移动速度（px/秒），匀速。原版两行同速；优化版上慢下快，读成前后两层
-    speed: { original: [42, 42], optimized: [34, 46] },
+    speed: 42,          // 移动速度（px/秒），匀速
     fadeFrom: 28,       // 胶囊左缘走到 x=28 开始淡出
     fadeTo: -64,        // 走到 x=-64 完全透明
     messages: [
@@ -709,15 +683,15 @@ const CONFIG = {
     ],
   },
 
-  /* ---------- 3. 盲盒抖动的动作本身（两版共用） ---------- */
+  /* ---------- 3. 盲盒抖动的动作本身 ---------- */
   shake: {
     duration: 620,                    // 单次抖动时长（ms）
     rotate: [0, -5, 4, -3, 1.5, 0],   // 左右旋转角度（度），逐次衰减后回正
     lift:   [0, -3, -1, -2, 0, 0],    // 同时的上下位移（px），负值向上
   },
 
-  /* ---------- 抖动与扫光的循环节奏（两版相同） ---------- */
-  original: {
+  /* ---------- 3 & 4. 抖动与扫光的循环节奏 ---------- */
+  rhythm: {
     boxOrder: [1, 2, 4, 3],   // 橙黄(1) → 蓝(2) → 紫(4) → 绿(3)，数字是设计稿图层组编号
     boxCycle: 4600,           // 四个盒子抖完 + 休息的一整轮（ms）
     boxStep: 720,             // 前一个盒子开始 → 下一个盒子开始（ms）
@@ -725,30 +699,6 @@ const CONFIG = {
     sweepCycle: 3600,         // 扫光周期（ms）：扫一圈 + 休息
     sweepLap: 0.62,           // 周期的前 62% 用来走一圈
     sweepStagger: 0.27,       // 相邻按钮错开 0.27 个周期
-  },
-
-  /* ---------- 优化版：在原版节奏上加的主次 ---------- */
-  optimized: {
-    heroBoost: 1.45,          // 主盲盒（1 号）抖动幅度是其余的 1.45 倍
-    flareScale: 1.7,          // 盒子抖的时候，盒底那团光放大到 1.7 倍再收回
-    afterIntro: 2500,         // 进场编排开始后多久，盲盒才开始第一轮抖动（ms）
-    pokeLap: 1400,            // 点击触发的那一圈扫光时长（ms）
-  },
-
-  /* ---------- 优化版：进场编排（只播一次，重播可再看） ---------- */
-  intro: {
-    titleAt: 100,             // 标题开始落下
-    titleDrop: 28,            // 标题从上方多少 px 落下
-    boltAt: 750,              // 标题落定后闪电“通电”
-    deviceAt: 300,            // 第一台设备开始浮起
-    deviceOrder: [1, 2, 3, 4],// 浮起顺序：上 → 左 → 右 → 下
-    deviceStagger: 150,       // 相邻设备错开（ms）
-    deviceRise: 48,           // 设备从下方多少 px 浮起
-    boxAfter: 500,            // 设备开始浮起后多久，盲盒从上方落入（ms）
-    boxDrop: 56,              // 盲盒下落距离（px），3 号盒很小，减半
-    boxDuration: 550,
-    pillAfter: 380,           // 盲盒开始下落后多久，按钮长出来（ms）
-    tickerAt: 1700,           // 播报第一条从右侧进入的时刻
   },
 
   /* ---------- 扫光高光沿描边的采样点数 ---------- */
@@ -761,9 +711,8 @@ const $ = (selector) => document.querySelector(selector)
 const pick = (list, index) => list[index % list.length]
 
 /** 各组动画的 Animation 实例，暂停 / 重播 / 开关都靠它 */
-const registry = { lights: new Set(), ticker: new Set(), boxes: new Set(), sweep: new Set(), intro: new Set() }
+const registry = { lights: new Set(), ticker: new Set(), boxes: new Set(), sweep: new Set() }
 const state = {
-  mode: "optimized",        // original | optimized
   playing: true,
   rate: 1,
   reducedMotion: false,
@@ -775,13 +724,6 @@ function track(group, animation) {
   registry[group].add(animation)
   animation.playbackRate = state.rate
   if (!state.playing) animation.pause()
-  return animation
-}
-
-/** 登记一个只播一次的动画，播完自动移出 */
-function trackOnce(group, animation) {
-  track(group, animation)
-  animation.onfinish = () => registry[group].delete(animation)
   return animation
 }
 
@@ -849,9 +791,8 @@ function buildLights() {
  * ============================================================ */
 let messageCursor = 0
 
-function buildTicker({ withIntro }) {
+function buildTicker() {
   const cfg = CONFIG.ticker
-  const optimized = state.mode === "optimized"
   const spacing = cfg.width + cfg.gap                 // 相邻胶囊左缘的距离
   const travel = spacing * cfg.perRow                 // 一趟走的总距离，保证首尾相接间距不变
   const startX = 390                                  // 从屏幕右缘外出发
@@ -878,17 +819,11 @@ function buildTicker({ withIntro }) {
 
   messageCursor = 0
   $$(".tk-row").forEach((row, rowIndex) => {
-    const duration = (travel / cfg.speed[state.mode][rowIndex]) * 1000
+    const duration = (travel / cfg.speed) * 1000
     row.style.top = `${cfg.rows[rowIndex].top}px`
     $$(".tk-item", row).forEach((item, i) => {
-      if (optimized) {
-        // 优化版：画面先空着，进场编排到播报那一拍才陆续从右侧进入；第二行晚半个间隔
-        const base = withIntro ? CONFIG.intro.tickerAt : 0
-        launch(item, duration, base + (duration * (i + rowIndex * 0.5)) / cfg.perRow)
-      } else {
-        // 原版：负 delay 让画面一开始就有胶囊在路上
-        launch(item, duration, -duration * ((i / cfg.perRow + cfg.rows[rowIndex].phase) % 1))
-      }
+      // 负 delay 让画面一开始就有胶囊在路上
+      launch(item, duration, -duration * ((i / cfg.perRow + cfg.rows[rowIndex].phase) % 1))
     })
   })
 }
@@ -896,17 +831,16 @@ function buildTicker({ withIntro }) {
 /* ============================================================
  * 3. 盲盒抖动
  * ============================================================ */
-/** 一次抖动的姿势，boost 是幅度倍率 */
-const shakePose = (i, boost = 1) =>
-  `translateY(${CONFIG.shake.lift[i] * boost}px) rotate(${CONFIG.shake.rotate[i] * boost}deg)`
+/** 一次抖动的第 i 个姿势 */
+const shakePose = (i) => `translateY(${CONFIG.shake.lift[i]}px) rotate(${CONFIG.shake.rotate[i]}deg)`
 
 /** 把“一次抖动”排进一个长周期里的某一小段，其余时间静止 */
-function shakeInCycle(begin, span, boost) {
+function shakeInCycle(begin, span) {
   const last = CONFIG.shake.rotate.length - 1
   return [
     ...(begin > 0 ? [{ transform: shakePose(0), offset: 0 }] : []),
     ...CONFIG.shake.rotate.map((_, i) => ({
-      transform: shakePose(i, boost),
+      transform: shakePose(i),
       offset: begin + (span * i) / last,
       easing: "ease-in-out",
     })),
@@ -914,35 +848,14 @@ function shakeInCycle(begin, span, boost) {
   ]
 }
 
-function buildBoxes({ withIntro }) {
-  const duration = CONFIG.shake.duration
-
-  // 两版节奏相同：四个盒子共用一个 4.6 秒的周期，依次各抖一下
-  const cfg = CONFIG.original
-  const optimized = state.mode === "optimized"
+function buildBoxes() {
+  // 四个盒子共用一个 4.6 秒的周期，依次各抖一下
+  const cfg = CONFIG.rhythm
   const cycle = cfg.boxCycle
-  const delay = optimized && withIntro ? CONFIG.optimized.afterIntro : cfg.boxFirstDelay
   cfg.boxOrder.forEach((boxId, turn) => {
-    const begin = (turn * cfg.boxStep) / cycle
-    const span = duration / cycle
-    // 优化版：主盲盒幅度大一级
-    const boost = optimized && boxId === 1 ? CONFIG.optimized.heroBoost : 1
     track("boxes", $(`[data-box="${boxId}"]`).animate(
-      shakeInCycle(begin, span, boost),
-      { duration: cycle, iterations: Infinity, delay },
-    ))
-    // 优化版：盒子抖的同时，盒底的光放大一下
-    const flare = optimized && $(`[data-flare="${boxId}"]`)
-    if (!flare) return
-    track("boxes", flare.animate(
-      [
-        ...(begin > 0 ? [{ transform: "scale(1)", offset: 0 }] : []),
-        { transform: "scale(1)", offset: begin, easing: EASE.power3Out },
-        { transform: `scale(${CONFIG.optimized.flareScale})`, offset: begin + span * 0.3, easing: "ease-in-out" },
-        { transform: "scale(1)", offset: begin + span },
-        { transform: "scale(1)", offset: 1 },
-      ],
-      { duration: cycle, iterations: Infinity, delay },
+      shakeInCycle((turn * cfg.boxStep) / cycle, CONFIG.shake.duration / cycle),
+      { duration: cycle, iterations: Infinity, delay: cfg.boxFirstDelay },
     ))
   })
 }
@@ -996,8 +909,8 @@ function fadeFrames(begin, span, fadeIn, fadeOut) {
 }
 
 function buildSweep() {
-  // 两版相同：四个按钮各自循环，匀速走一圈，错开启动
-  const cfg = CONFIG.original
+  // 四个按钮各自循环，匀速走一圈后休息，错开启动
+  const cfg = CONFIG.rhythm
   $$(".pill").forEach((pill, i) => {
     const ring = pill.querySelector(".pill-ring")
     const timing = { duration: cfg.sweepCycle, iterations: Infinity, delay: -cfg.sweepCycle * ((i * cfg.sweepStagger) % 1) }
@@ -1007,88 +920,7 @@ function buildSweep() {
 }
 
 /* ============================================================
- * 优化版：进场编排（标题 → 设备浮起 → 盲盒落入 → 按钮长出）
- * 每一段只动一个东西的一个动作；位移走长曲线，淡入自己 0.3 秒线性跑完
- * ============================================================ */
-function buildIntro() {
-  const cfg = CONFIG.intro
-  const once = (el, frames, timing) => el && trackOnce("intro", el.animate(frames, { fill: "backwards", ...timing }))
-  /** 位移 / 缩放一条轨，淡入另一条轨 */
-  const enter = (el, from, to, { delay, duration, easing = EASE.power3Out, fade = 300 }) => {
-    once(el, [{ transform: from }, { transform: to }], { delay, duration, easing })
-    once(el, [{ opacity: 0 }, { opacity: 1 }], { delay, duration: fade, easing: "linear" })
-  }
-
-  // 标题从上方落定
-  enter($(".title-wrap"), `translateY(${-cfg.titleDrop}px)`, "translateY(0)", { delay: cfg.titleAt, duration: 800 })
-
-  // 标题落定后闪电“通电”：闪两下才稳定亮起
-  $$('[data-light="bolt"]').forEach((el, i) => {
-    once(el, [
-      { opacity: 0, offset: 0 },
-      { opacity: 1, offset: 0.2 },
-      { opacity: 0.15, offset: 0.4 },
-      { opacity: 1, offset: 0.6 },
-      { opacity: 0.5, offset: 0.8 },
-      { opacity: 1, offset: 1 },
-    ], { delay: cfg.boltAt + i * 90, duration: 480 })
-  })
-
-  cfg.deviceOrder.forEach((devId, turn) => {
-    const deviceAt = cfg.deviceAt + turn * cfg.deviceStagger
-    const boxAt = deviceAt + cfg.boxAfter
-    const pillAt = boxAt + cfg.pillAfter
-    const drop = devId === 3 ? cfg.boxDrop / 2 : cfg.boxDrop
-
-    // 设备从下方浮起
-    enter($(`.dev-body[data-dev="${devId}"]`), `translateY(${cfg.deviceRise}px)`, "translateY(0)", { delay: deviceAt, duration: 800 })
-    // 盲盒从上方落入，略微冲过头再回来
-    enter($(`[data-box="${devId}"]`), `translateY(${-drop}px)`, "translateY(0)", { delay: boxAt, duration: cfg.boxDuration, easing: EASE.backOut, fade: 180 })
-    // 盲盒落到位的那一刻，盒底的光放大一下
-    once($(`[data-flare="${devId}"]`), [
-      { transform: "scale(1)" },
-      { transform: `scale(${CONFIG.optimized.flareScale})`, offset: 0.35 },
-      { transform: "scale(1)" },
-    ], { delay: boxAt + cfg.boxDuration * 0.7, duration: 450, easing: "ease-out" })
-    // 按钮从 0.9 长到 1
-    enter($(`.pill[data-dev="${devId}"]`), "scale(0.9)", "scale(1)", { delay: pillAt, duration: 300 })
-  })
-
-  // 主盲盒旁的两颗星光等盲盒落定才出现
-  $$(".box-spark").forEach((el) => {
-    once(el, [{ opacity: 0 }, { opacity: 1 }], { delay: cfg.deviceAt + cfg.boxAfter + cfg.boxDuration, duration: 300, easing: "linear" })
-  })
-}
-
-/* ============================================================
- * 优化版：点一下盲盒或按钮 → 那台设备立刻抖 + 扫一圈（不等接力轮到它）
- * ============================================================ */
-const pokeAnimations = new Map()
-
-function poke(devId) {
-  if (state.mode !== "optimized") return
-  pokeAnimations.get(devId)?.forEach((a) => a.cancel())     // 连点可打断，重新来
-  const list = []
-  const shake = CONFIG.shake
-  const last = shake.rotate.length - 1
-  if (state.enabled.boxes) {
-    list.push(trackOnce("boxes", $(`[data-box="${devId}"]`).animate(
-      shake.rotate.map((_, i) => ({ transform: shakePose(i, CONFIG.optimized.heroBoost), offset: i / last, easing: "ease-in-out" })),
-      { duration: shake.duration },
-    )))
-  }
-  if (state.enabled.sweep) {
-    const pill = $(`.pill[data-dev="${devId}"]`)
-    const ring = pill.querySelector(".pill-ring")
-    const timing = { duration: CONFIG.optimized.pokeLap, delay: 120 }
-    list.push(trackOnce("sweep", ring.firstElementChild.animate(lapFrames(pill, 0, 1), timing)))
-    list.push(trackOnce("sweep", ring.animate(fadeFrames(0, 1, 0.1, 0.22), timing)))
-  }
-  pokeAnimations.set(devId, list)
-}
-
-/* ============================================================
- * 预览控制：版本切换 / 播放 / 暂停 / 重播 / 速度 / 四个开关
+ * 预览控制：播放 / 暂停 / 重播 / 速度 / 四个开关
  * ============================================================ */
 const builders = { lights: buildLights, ticker: buildTicker, boxes: buildBoxes, sweep: buildSweep }
 
@@ -1097,9 +929,9 @@ function clearGroup(group) {
   registry[group].clear()
 }
 
-function restartGroup(group, withIntro = false) {
+function restartGroup(group) {
   clearGroup(group)
-  if (state.enabled[group]) builders[group]({ withIntro })
+  if (state.enabled[group]) builders[group]()
 }
 
 function setPlaying(playing) {
@@ -1108,26 +940,15 @@ function setPlaying(playing) {
   document.getElementById("btnPlay").textContent = playing ? "暂停" : "播放"
 }
 
-/** 全部从头再来；优化版会重新播进场编排 */
+/** 全部从头再来 */
 function restartAll() {
-  const withIntro = state.mode === "optimized" && !state.reducedMotion
-  clearGroup("intro")
-  Object.keys(builders).forEach((group) => restartGroup(group, withIntro))
-  // 进场最后建立：同一个元素上后建立的动画优先，进场播完才轮到循环
-  if (withIntro) buildIntro()
+  Object.keys(builders).forEach((group) => restartGroup(group))
 }
 
 function replay() {
   state.playing = true
   restartAll()
   setPlaying(true)
-}
-
-function setMode(mode) {
-  state.mode = mode
-  document.body.dataset.mode = mode
-  $$("[data-mode-btn]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.modeBtn === mode)))
-  replay()
 }
 
 function setRate(rate) {
@@ -1153,21 +974,19 @@ function init() {
   fit()
   window.addEventListener("resize", fit)
 
-  // 用户开了“减少动态效果”→ 不播进场，循环默认停在第一帧，要看再手动播放
+  // 用户开了“减少动态效果”→ 默认停在第一帧，要看再手动播放
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     state.reducedMotion = true
     state.playing = false
     document.getElementById("rmHint").style.display = "block"
   }
 
-  document.body.dataset.mode = state.mode
   restartAll()
   setPlaying(state.playing)
   setRate(1)
 
   document.getElementById("btnPlay").addEventListener("click", () => setPlaying(!state.playing))
   document.getElementById("btnReplay").addEventListener("click", replay)
-  $$("[data-mode-btn]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.modeBtn)))
   $$("[data-rate]").forEach((b) => b.addEventListener("click", () => setRate(Number(b.dataset.rate))))
   $$("[data-toggle]").forEach((sw) => {
     sw.addEventListener("click", () => {
@@ -1178,17 +997,6 @@ function init() {
       restartGroup(group)
     })
   })
-
-  // 按钮按压回馈（样式在 CSS 的 .is-press）与点击触发
-  $$(".pill").forEach((pill) => {
-    const release = () => pill.classList.remove("is-press")
-    pill.addEventListener("pointerdown", () => pill.classList.add("is-press"))
-    pill.addEventListener("pointerup", release)
-    pill.addEventListener("pointerleave", release)
-    pill.addEventListener("pointercancel", release)
-    pill.addEventListener("click", () => poke(Number(pill.dataset.dev)))
-  })
-  $$("[data-box]").forEach((box) => box.addEventListener("click", () => poke(Number(box.dataset.box))))
 }
 
 // 等图片与字体就绪后再量按钮尺寸、起跑
