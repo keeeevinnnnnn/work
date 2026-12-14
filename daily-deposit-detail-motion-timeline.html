@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>每日存款詳情頁 動畫時間軸</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #111; font-family: Inter, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-variant-numeric: tabular-nums; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 24px 60px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 32px 0 10px; }
+  .sub { color: #8a8a8f; font-size: 13px; line-height: 1.6; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0; }
+  button { height: 32px; padding: 0 14px; border: 1px solid #111; border-radius: 16px; background: #fff; color: #111; font: inherit; font-size: 13px; cursor: pointer; }
+  button.on { background: #111; color: #fff; }
+  button.ghost { border-color: #ececef; }
+  .sep { width: 1px; height: 20px; background: #ececef; margin: 0 4px; }
+  .clock { font-size: 22px; font-weight: 600; min-width: 96px; }
+  input[type="range"] { accent-color: #111; }
+  .main { display: grid; grid-template-columns: 330px 1fr; gap: 24px; align-items: start; }
+  .stage { background: #f5f5f6; border-radius: 12px; padding: 14px; overflow: hidden; }
+  .phone { width: 390px; transform: scale(0.774); transform-origin: 0 0; background: #0a1b29; padding: 8px 0 20px; border-radius: 10px; }
+  .phoneBox { height: 700px; overflow: hidden; }
+  .tracks { border: 1px solid #ececef; border-radius: 12px; padding: 12px 14px; position: relative; }
+  .axis, .row { display: grid; grid-template-columns: 170px 1fr 150px; align-items: center; font-size: 12px; }
+  .axis { color: #8a8a8f; height: 22px; }
+  .row { height: 22px; border-top: 1px solid #f5f5f6; }
+  .row.group { height: 26px; font-weight: 600; border-top: 1px solid #ececef; }
+  .lane { position: relative; height: 100%; }
+  .lane i { position: absolute; top: 6px; height: 10px; background: #111; border-radius: 5px; min-width: 2px; }
+  .lane i.loop { background: repeating-linear-gradient(90deg, #111 0 4px, #8a8a8f 4px 8px); }
+  .tick { position: absolute; top: 0; bottom: 0; width: 1px; background: #f0f0f2; }
+  .tick span { position: absolute; top: 2px; left: 4px; color: #8a8a8f; }
+  .time { color: #8a8a8f; text-align: right; }
+  .head { position: absolute; top: 12px; bottom: 12px; width: 1px; background: #e5484d; pointer-events: none; }
+  pre { background: #f5f5f6; border-radius: 12px; padding: 14px; font-size: 12px; line-height: 1.6; overflow: auto; }
+  /* 畫面重現：照原色 */
+  .p-banner { margin: 0 12px; height: 110px; border-radius: 8px; background: linear-gradient(90deg, #2a6fe0, #62a8d6); }
+  .p-header { margin: 12px 12px 0; color: #fff; }
+  .p-title { font-size: 18px; font-weight: 500; }
+  .p-date { font-size: 12px; color: #3b8cff; margin-top: 4px; }
+  .p-card { margin: 4px 12px 0; background: #0f2434; border-radius: 12px; padding: 20px; position: relative; display: flex; flex-direction: column; gap: 20px; }
+  .p-cdClip { position: absolute; left: 0; top: 0; height: 30px; overflow: hidden; border-radius: 12px 0 0 0; }
+  .p-cd { display: flex; height: 30px; font-size: 12px; color: #fff; }
+  .p-cd b { background: #5a80b4; padding: 0 12px; display: flex; align-items: center; border-radius: 0 0 12px 0; white-space: pre; }
+  .p-cd span { background: #33506e; padding: 0 12px 0 8px; display: flex; align-items: center; font-size: 11px; }
+  .p-summary { display: flex; height: 48px; margin-top: 30px; border-bottom: 1px solid #1f3a4d; color: #fff; }
+  .p-sumItem { flex: 1; display: flex; gap: 8px; justify-content: center; align-items: center; }
+  .p-ico { width: 36px; height: 36px; border-radius: 8px; background: #4a8df0; }
+  .p-coin { width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffb04a, #ff6a13 70%); border: 3px solid #ffd27a; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+  .p-val { font-size: 16px; font-weight: 500; transform-origin: left center; }
+  .p-lab { font-size: 12px; color: #9fb3c4; }
+  .p-grid { display: grid; grid-template-columns: 48px 56px 44px 64px 90px; column-gap: 2px; padding: 0 8px; align-items: center; }
+  .p-head { height: 44px; font-size: 11px; line-height: 1.2; color: #9fb3c4; }
+  .p-head div:nth-child(4) { padding-right: 14px; }
+  .p-body { display: flex; flex-direction: column; gap: 2px; }
+  .p-item { position: relative; }
+  .p-row { height: 40px; font-size: 14px; font-weight: 700; color: #e8eef3; border-bottom: 1px solid #1a3345; }
+  .p-row.gold { color: #fff; background: linear-gradient(275deg, #ffe044 2.27%, #ffa411 99.8%); border-bottom: 1px solid rgb(255 255 255 / 40%); border-radius: 12px; }
+  .p-row.used { color: #a5a7ab; }
+  .p-shadow { position: absolute; inset: 0; border-radius: 12px; box-shadow: 0 6px 8px rgb(40 75 205 / 35%); z-index: -1; }
+  .p-crown { position: absolute; top: -10px; left: -4px; width: 24px; height: 24px; border-radius: 12px; background: #fff; border: 1px solid rgb(255 255 255 / 80%); font-size: 13px; display: flex; align-items: center; justify-content: center; }
+  .p-done { height: 48px; display: flex; gap: 12px; align-items: center; color: #fff; font-size: 14px; font-weight: 700; }
+  .p-btn { height: 36px; border-radius: 8px; background: #2447cc; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .p-content { margin: 12px 12px 0; color: #9fb3c4; font-size: 12px; line-height: 1.6; }
+  .flipBox { display: inline-flex; background: #5a80b4; color: #fff; font-weight: 700; font-size: 26px; padding: 10px 18px; border-radius: 10px; white-space: pre; }
+  .slot { display: inline-flex; height: 34px; overflow: hidden; position: relative; }
+  .slot em { font-style: normal; display: block; line-height: 34px; }
+  .slot em.out { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>每日存款詳情頁 動畫時間軸</h1>
+  <div class="sub">時間 0 = 載入圈淡出完、內容出現的那一刻。所有時刻由下方公式即時算出，跟 Web 端同一組數字。左邊是簡化的畫面重現（顏色與字只是示意），右邊每條黑線是一個元素在動的區間。</div>
+
+  <div class="bar">
+    <button data-sc="fresh">3 列・今天還沒存</button>
+    <button data-sc="mixed" class="on">10 列・用掉 3 筆</button>
+    <button data-sc="done">3 列・全部用完</button>
+    <span class="sep"></span>
+    <span class="sub">總列數</span><input id="total" type="range" min="1" max="14" value="10" /><span id="totalV">10</span>
+    <span class="sub">已用掉</span><input id="used" type="range" min="0" max="14" value="3" /><span id="usedV">3</span>
+  </div>
+  <div class="bar">
+    <button id="play" class="on">播放</button>
+    <button data-sp="1" class="on">1x</button>
+    <button data-sp="0.5">0.5x</button>
+    <button data-sp="0.25">0.25x</button>
+    <button data-sp="0.1">0.1x</button>
+    <span class="sep"></span>
+    <span class="clock" id="clock">0.000 s</span>
+    <input id="scrub" type="range" min="0" max="4500" value="0" style="flex:1;min-width:260px" />
+    <button id="reset" class="ghost">重置參數</button>
+    <button id="copy" class="ghost">複製時間表</button>
+  </div>
+
+  <div class="main">
+    <div class="stage"><div class="phoneBox"><div class="phone" id="phone"></div></div></div>
+    <div class="tracks" id="tracks"></div>
+  </div>
+
+  <h2>目前情境的時間表（秒）</h2>
+  <pre id="table"></pre>
+
+  <h2>倒數換字（每分鐘一次，獨立於進場）</h2>
+  <div class="sub">示範最複雜的一次：10h 0m → 9h 59m。小時少一位（那一格寬度收合）、分鐘多一位（展開）、個位各自往上翻。</div>
+  <div class="bar">
+    <button id="flipPlay">播放換字</button>
+    <span class="clock" id="flipClock">0.000 s</span>
+    <input id="flipScrub" type="range" min="0" max="1000" value="0" style="flex:1;min-width:260px" />
+  </div>
+  <div class="stage" style="padding:24px"><div class="flipBox" id="flip"></div></div>
+</div>
+
+<script>
+// ---------- 曲線 ----------
+const bezier = (x1, y1, x2, y2) => (x) => {
+  if (x <= 0) return 0
+  if (x >= 1) return 1
+  let lo = 0, hi = 1, t = x
+  for (let i = 0; i < 40; i++) {
+    t = (lo + hi) / 2
+    const cx = 3 * (1 - t) * (1 - t) * t * x1 + 3 * (1 - t) * t * t * x2 + t * t * t
+    if (cx < x) lo = t; else hi = t
+  }
+  return 3 * (1 - t) * (1 - t) * t * y1 + 3 * (1 - t) * t * t * y2 + t * t * t
+}
+const EASE = {
+  linear: (x) => Math.min(Math.max(x, 0), 1),
+  power3Out: bezier(0.165, 0.84, 0.44, 1),
+  power4Out: bezier(0.23, 1, 0.32, 1),
+  easeOut: bezier(0, 0, 0.58, 1),
+  easeIn: bezier(0.42, 0, 1, 1),
+  coinSpin: bezier(0.5, 0, 0.2, 1),
+  coinUp: bezier(0.2, 0.8, 0.4, 1),
+}
+/** 從 start 起、歷時 dur、套曲線，回 0 到 1 */
+const prog = (t, start, dur, ease = "linear") => EASE[ease]((t - start) / dur)
+const mix = (a, b, p) => a + (b - a) * p
+// 皇冠縮放的實測曲線（Web 是時長 0.5、幾乎不回彈的彈簧，最高只到 1.003）：[起播後毫秒, 進度]
+const CROWN = [[0,0],[23,.026],[39,.1],[56,.21],[73,.322],[90,.44],[106,.55],[123,.648],[140,.73],[156,.794],[173,.848],[190,.892],[206,.926],[222,.952],[239,.97],[257,.984],[273,.994],[289,1],[340,1.006],[406,1.004],[506,1]]
+const crownProg = (ms) => {
+  if (ms <= 0) return 0
+  for (let i = 1; i < CROWN.length; i++) if (ms <= CROWN[i][0]) {
+    const [a, pa] = CROWN[i - 1], [b, pb] = CROWN[i]
+    return mix(pa, pb, (ms - a) / (b - a))
+  }
+  return 1
+}
+
+// ---------- 節拍（跟 Web 同一組數字） ----------
+const CARD_SETTLED = 0.7, COUNTDOWN_AT = 0.6, GOLD_AT = 0.8, GOLD_DUR = 0.7, GOLD_SEED = 0.3
+const ROWS_AT = 0.9, ROW_GAP = 0.04, ROLL_AT = 0.95, ROLL_GAP = 0.06, ROLL_DUR = 0.9
+const SPAN_MAX = 0.35, USED_PAUSE = 0.2, AFTER_GAP = 0.19, CTA_GAP = 0.07
+const CROWN_AT = GOLD_AT + GOLD_DUR * 0.6
+const COIN_AT = 2.5, COIN_CYCLE = 4
+const stagger = (i, n, gap) => i * Math.min(gap, SPAN_MAX / Math.max(n - 1, 1))
+const rowAt = (i, unused) => {
+  if (i < unused) return ROWS_AT + stagger(i, unused, ROW_GAP)
+  if (!unused) return ROWS_AT
+  return rowAt(unused - 1, unused) + USED_PAUSE
+}
+
+let state = { total: 10, used: 3, done: false }
+const buildRows = () => {
+  const { total, used, done } = state
+  const make = (seq) => ({ seq, percent: Math.max(22 - seq * 2, 1), limit: Math.max(22 - seq * 2, 1) * 100 })
+  if (done) return Array.from({ length: total }, (_, i) => ({ ...make(i + 1), kind: i === total - 1 ? "gold" : "used", status: ["✓ ₱20", "Failed", "Pending"][i % 3] }))
+  const rows = []
+  for (let seq = used + 1; seq <= total; seq++) rows.push({ ...make(seq), kind: seq === used + 1 ? "gold" : "locked", status: seq === used + 1 ? "Next" : "Locked" })
+  for (let seq = 1; seq <= used; seq++) rows.push({ ...make(seq), kind: "used", status: ["✓ ₱20", "Failed", "Pending"][(seq - 1) % 3] })
+  return rows
+}
+const ord = (n) => n + ({ 1: "st", 2: "nd", 3: "rd" }[n] || "th")
+const money = (n) => "₱" + Math.round(n).toLocaleString("en-US")
+
+let rows, unused, afterAt, plan
+const compute = () => {
+  rows = buildRows()
+  unused = rows.filter((r) => r.kind !== "used" && !(state.done && r.kind === "gold")).length
+  afterAt = rows.length ? rowAt(rows.length - 1, unused) + AFTER_GAP : CARD_SETTLED
+  rows.forEach((r, i) => {
+    r.at = r.kind === "gold" ? GOLD_AT : rowAt(i, unused)
+    r.roll = r.kind === "used" || state.done ? null : ROLL_AT + stagger(i, unused, ROLL_GAP)
+  })
+  plan = [
+    ["進場", null],
+    ["banner 淡入", 0, 0.4, "線性"],
+    ["標題與日期 淡入", 0.1, 0.4, "線性"],
+    ["內容卡 淡入", 0.2, 0.5, "線性"],
+    ["內容卡 上浮 24 → 0", 0.2, 0.7, "power3Out"],
+    ["倒數標籤 從左緣滑出", COUNTDOWN_AT, COUNTDOWN_AT + 0.45, "power3Out"],
+    ...(state.done ? [] : [["統計列 淡入", CARD_SETTLED, CARD_SETTLED + 0.3, "線性"]]),
+    ["表頭 淡入", CARD_SETTLED, CARD_SETTLED + 0.3, "線性"],
+    ["金底列", null],
+    ["金底 亮出一小顆（兩成寬）", GOLD_AT, GOLD_AT + GOLD_DUR * GOLD_SEED, "easeOut"],
+    ["金底 撐開到全寬", GOLD_AT + GOLD_DUR * GOLD_SEED, GOLD_AT + GOLD_DUR, "power4Out"],
+    ["金底陰影 淡入", CROWN_AT, CROWN_AT + 0.3, "線性"],
+    ["皇冠 淡入", CROWN_AT, CROWN_AT + 0.15, "線性"],
+    ["皇冠 放大 0.5 → 1", CROWN_AT, CROWN_AT + 0.3, "減速，見說明"],
+    ["其餘列", null],
+    ...rows.filter((r) => r.kind !== "gold").map((r) => [`${ord(r.seq)} 列 淡入${r.kind === "used" ? "（已用掉）" : ""}`, r.at, r.at + 0.3, "線性"]),
+    ...(rows.some((r) => r.roll !== null) ? [["Max Bonus 數字", null]] : []),
+    ...rows.filter((r) => r.roll !== null).map((r) => [`${ord(r.seq)} 列 0 → ${money(r.limit)}`, r.roll, r.roll + ROLL_DUR, "power3Out"]),
+    ["清單之後", null],
+    ...(state.done ? [["完成提示 淡入", afterAt, afterAt + 0.3, "線性"]] : []),
+    ["活動說明 淡入", afterAt, afterAt + 0.3, "線性"],
+    ["Deposit 鈕 淡入並上浮 8 → 0", afterAt + CTA_GAP, afterAt + CTA_GAP + 0.55, "power3Out"],
+    ...(state.done ? [] : [
+      ["常駐（每 4 秒一輪）", null],
+      ["硬幣 下蹲", COIN_AT, COIN_AT + 0.12, "ease-out", true],
+      ["硬幣 拋起 5", COIN_AT + 0.12, COIN_AT + 0.4, "(0.2,0.8,0.4,1)", true],
+      ["硬幣 落下", COIN_AT + 0.4, COIN_AT + 0.68, "ease-in", true],
+      ["硬幣 轉 360 度", COIN_AT + 0.12, COIN_AT + 0.68, "(0.5,0,0.2,1)", true],
+      ["硬幣 落地壓扁回彈", COIN_AT + 0.68, COIN_AT + 0.92, "ease-out", true],
+      ["金額 頂到 1.06 再回 1", COIN_AT + 0.64, COIN_AT + 1.24, "ease-out", true],
+    ]),
+  ]
+}
+
+// ---------- 畫面 ----------
+const phone = document.getElementById("phone")
+const tracks = document.getElementById("tracks")
+const DURATION = 4.5
+const buildDom = () => {
+  const cur = rows.find((r) => r.kind === "gold" && !state.done) || rows[0]
+  phone.innerHTML = `
+    <div class="p-banner" id="e-banner"></div>
+    <div class="p-header" id="e-header"><div class="p-title">Daily Deposit Bonus</div><div class="p-date">Event time: 2026/11/30 – 2027/01/04</div></div>
+    <div class="p-card" id="e-card">
+      <div class="p-cdClip"><div class="p-cd" id="e-cd"><b>◷ Time Left 10h 17m</b><span>Resets daily at 00:00</span></div></div>
+      ${state.done ? '<div style="height:10px"></div>' : `<div class="p-summary" id="e-summary">
+        <div class="p-sumItem"><div class="p-ico"></div><div><div class="p-val">${cur.percent}%</div><div class="p-lab">Bonus %</div></div></div>
+        <div class="p-sumItem"><div class="p-coin" id="e-coin">₱</div><div><div class="p-val" id="e-val">${money(cur.limit)}</div><div class="p-lab">Max Bonus</div></div></div>
+      </div>`}
+      <div>
+        <div class="p-grid p-head" id="e-head"><div>Deposit No.</div><div>Eligible Deposit</div><div>Bonus %</div><div>Max Bonus</div><div>Status</div></div>
+        <div class="p-body">${rows.map((r, i) => `
+          <div class="p-item"><div class="p-grid p-row ${r.kind === "gold" ? "gold" : r.kind === "used" ? "used" : ""}" id="e-row${i}">
+            <div>${ord(r.seq)}</div><div>₱100</div><div>${r.percent}%</div><div id="e-roll${i}">${money(r.limit)}</div><div>${r.status}</div></div>
+            ${r.kind === "gold" ? '<div class="p-shadow" id="e-shadow"></div><div class="p-crown" id="e-crown">♛</div>' : ""}
+          </div>`).join("")}</div>
+        ${state.done ? '<div class="p-done" id="e-done"><span>♛</span>Congrats on completing today\'s tasks!</div>' : ""}
+      </div>
+      <div id="e-cta"><div class="p-btn">Deposit</div></div>
+    </div>
+    <div class="p-content" id="e-content">1. Deposit daily to claim your bonus.<br/>2. Bonus is credited after the deposit is confirmed.</div>`
+  const ticks = Array.from({ length: DURATION * 2 + 1 }, (_, i) => `<div class="tick" style="left:${(i * 0.5 / DURATION) * 100}%"><span>${(i * 0.5).toFixed(1)}</span></div>`).join("")
+  tracks.innerHTML = `<div class="axis"><div>元素</div><div class="lane">${ticks}</div><div class="time">起 → 訖</div></div>` +
+    plan.map(([name, s, e, ease, loop]) => s === null
+      ? `<div class="row group"><div>${name}</div><div></div><div></div></div>`
+      : `<div class="row"><div>${name}</div><div class="lane"><i class="${loop ? "loop" : ""}" style="left:${(s / DURATION) * 100}%;width:${((e - s) / DURATION) * 100}%"></i></div><div class="time">${s.toFixed(3)} → ${e.toFixed(3)}</div></div>`).join("") +
+    '<div class="head" id="playhead"></div>'
+  document.getElementById("table").textContent = plan.map(([name, s, e, ease]) => s === null ? `\n【${name}】` : `${s.toFixed(3)} → ${e.toFixed(3)}  ${name}  （${ease}）`).join("\n").trim()
+}
+const $ = (id) => document.getElementById(id)
+const render = (t) => {
+  $("e-banner").style.opacity = prog(t, 0, 0.4)
+  $("e-header").style.opacity = prog(t, 0.1, 0.3)
+  $("e-card").style.opacity = prog(t, 0.2, 0.3)
+  $("e-card").style.transform = `translateY(${mix(24, 0, prog(t, 0.2, 0.5, "power3Out"))}px)`
+  $("e-cd").style.transform = `translateX(${mix(-100, 0, prog(t, COUNTDOWN_AT, 0.45, "power3Out"))}%)`
+  if ($("e-summary")) $("e-summary").style.opacity = prog(t, CARD_SETTLED, 0.3)
+  $("e-head").style.opacity = prog(t, CARD_SETTLED, 0.3)
+  rows.forEach((r, i) => {
+    const el = $(`e-row${i}`)
+    if (r.kind === "gold") {
+      const seedEnd = GOLD_AT + GOLD_DUR * GOLD_SEED
+      const side = t < seedEnd ? mix(50, 40, prog(t, GOLD_AT, GOLD_DUR * GOLD_SEED, "easeOut")) : mix(40, 0, prog(t, seedEnd, GOLD_DUR * (1 - GOLD_SEED), "power4Out"))
+      el.style.clipPath = `inset(0% ${side}% 0% ${side}% round 12px)`
+    } else el.style.opacity = prog(t, r.at, 0.3)
+    if (r.roll !== null) {
+      const p = prog(t, r.roll, ROLL_DUR, "power3Out")
+      $(`e-roll${i}`).textContent = money(p >= 1 ? r.limit : Math.round(r.limit * p))
+    }
+  })
+  if ($("e-shadow")) $("e-shadow").style.opacity = prog(t, CROWN_AT, 0.3)
+  if ($("e-crown")) {
+    $("e-crown").style.opacity = prog(t, CROWN_AT, 0.15)
+    $("e-crown").style.transform = `scale(${mix(0.5, 1, crownProg((t - CROWN_AT) * 1000))})`
+  }
+  if ($("e-done")) $("e-done").style.opacity = prog(t, afterAt, 0.3)
+  $("e-content").style.opacity = prog(t, afterAt, 0.3)
+  const cta = prog(t, afterAt + CTA_GAP, 0.55, "power3Out")
+  $("e-cta").style.opacity = cta
+  $("e-cta").style.transform = `translateY(${mix(8, 0, cta)}px)`
+  if ($("e-coin")) {
+    // 一輪 4 秒，c 是這一輪走了幾秒
+    const c = t < COIN_AT ? -1 : (t - COIN_AT) % COIN_CYCLE
+    let y = 0, s = 1
+    if (c >= 0 && c < 0.12) { const p = prog(c, 0, 0.12, "easeOut"); y = mix(0, 1, p); s = mix(1, 0.94, p) }
+    else if (c >= 0.12 && c < 0.4) { const p = prog(c, 0.12, 0.28, "coinUp"); y = mix(1, -5, p); s = mix(0.94, 1.05, p) }
+    else if (c >= 0.4 && c < 0.68) { const p = prog(c, 0.4, 0.28, "easeIn"); y = mix(-5, 0, p); s = mix(1.05, 1, p) }
+    else if (c >= 0.68 && c < 0.76) s = mix(1, 0.96, prog(c, 0.68, 0.08, "easeOut"))
+    else if (c >= 0.76 && c < 0.92) s = mix(0.96, 1, prog(c, 0.76, 0.16, "easeOut"))
+    const angle = c < 0 ? 0 : 360 * prog(c, 0.12, 0.56, "coinSpin")
+    // 沒有透視：繞垂直軸轉 = 水平方向縮放成 cos(角度)，負值是鏡像的背面
+    $("e-coin").style.transform = `translateY(${y}px) scale(${s}) scaleX(${Math.cos((angle * Math.PI) / 180)})`
+    let v = 1
+    if (c >= 0.64 && c < 0.88) v = mix(1, 1.06, prog(c, 0.64, 0.24, "easeOut"))
+    else if (c >= 0.88 && c < 1.24) v = mix(1.06, 1, prog(c, 0.88, 0.36, "easeOut"))
+    $("e-val").style.transform = `scale(${v})`
+  }
+  $("clock").textContent = t.toFixed(3) + " s"
+  $("scrub").value = Math.round(t * 1000)
+  const lane = tracks.querySelector(".axis .lane").getBoundingClientRect()
+  const box = tracks.getBoundingClientRect()
+  $("playhead").style.left = lane.left - box.left + (t / DURATION) * lane.width + "px"
+}
+
+// ---------- 控制 ----------
+let now = 0, playing = false, speed = 1, last = 0
+const loop = (stamp) => {
+  if (playing) {
+    now += ((stamp - last) / 1000) * speed
+    if (now >= DURATION) { now = DURATION; playing = false; $("play").textContent = "重播" }
+    render(now)
+  }
+  last = stamp
+  requestAnimationFrame(loop)
+}
+const rebuild = () => { compute(); buildDom(); render(now) }
+$("play").onclick = () => {
+  if (!playing && now >= DURATION) now = 0
+  playing = !playing
+  $("play").textContent = playing ? "暫停" : "播放"
+}
+$("scrub").oninput = (e) => { playing = false; $("play").textContent = "播放"; now = e.target.value / 1000; render(now) }
+document.querySelectorAll("[data-sp]").forEach((b) => (b.onclick = () => {
+  speed = Number(b.dataset.sp)
+  document.querySelectorAll("[data-sp]").forEach((x) => x.classList.toggle("on", x === b))
+}))
+const PRESET = { fresh: { total: 3, used: 0, done: false }, mixed: { total: 10, used: 3, done: false }, done: { total: 3, used: 3, done: true } }
+const apply = (next, key) => {
+  state = { ...next }
+  $("total").value = state.total; $("totalV").textContent = state.total
+  $("used").max = state.total; $("used").value = state.used; $("usedV").textContent = state.used
+  document.querySelectorAll("[data-sc]").forEach((x) => x.classList.toggle("on", x.dataset.sc === key))
+  now = 0; rebuild()
+}
+document.querySelectorAll("[data-sc]").forEach((b) => (b.onclick = () => apply(PRESET[b.dataset.sc], b.dataset.sc)))
+$("total").oninput = (e) => { const total = Number(e.target.value); const used = Math.min(state.used, total); apply({ total, used, done: used === total }, "") }
+$("used").oninput = (e) => { const used = Number(e.target.value); apply({ total: state.total, used, done: used === state.total }, "") }
+$("reset").onclick = () => apply(PRESET.mixed, "mixed")
+$("copy").onclick = async () => { await navigator.clipboard.writeText($("table").textContent); $("copy").textContent = "已複製"; setTimeout(() => ($("copy").textContent = "複製時間表"), 1200) }
+
+// ---------- 倒數換字：10h 0m → 9h 59m ----------
+const FLIP_DUR = 0.8, FLIP_GAP = 0.03
+const flip = $("flip")
+// 每一格：舊字、新字、這一格的寬度怎麼變、由左數起第幾個字（決定晚多久）
+const SLOTS = [
+  { old: "1", next: "", width: "close", order: 0 },
+  { old: "0", next: "9", width: "keep", order: 0 },
+  { text: "h " },
+  { old: "", next: "5", width: "open", order: 2 },
+  { old: "0", next: "9", width: "keep", order: 3 },
+  { text: "m" },
+]
+flip.innerHTML = "Time Left " + SLOTS.map((s, i) => s.text ? `<span>${s.text}</span>` : `<span class="slot" id="s${i}"><em class="out">${s.old}</em><em class="in">${s.next || "&nbsp;"}</em></span>`).join("")
+const CHAR_W = 17
+const renderFlip = (t) => {
+  SLOTS.forEach((s, i) => {
+    if (s.text) return
+    const el = $(`s${i}`)
+    const p = prog(t, s.order * FLIP_GAP, FLIP_DUR, "power3Out")
+    const w = prog(t, 0, FLIP_DUR, "power3Out")
+    el.style.width = (s.width === "close" ? mix(CHAR_W, 0, w) : s.width === "open" ? mix(0, CHAR_W, w) : CHAR_W) + "px"
+    el.querySelector(".out").style.transform = `translateY(${mix(0, -100, p)}%)`
+    el.querySelector(".in").style.transform = `translateY(${mix(100, 0, p)}%)`
+    if (s.width === "close") el.querySelector(".in").style.visibility = "hidden"
+    if (s.width === "open") el.querySelector(".out").style.visibility = "hidden"
+  })
+  $("flipClock").textContent = t.toFixed(3) + " s"
+  $("flipScrub").value = Math.round(t * 1000)
+}
+let flipNow = 0, flipPlaying = false, flipLast = 0
+const flipLoop = (stamp) => {
+  if (flipPlaying) { flipNow += ((stamp - flipLast) / 1000) * speed; if (flipNow >= 1) { flipNow = 1; flipPlaying = false }; renderFlip(flipNow) }
+  flipLast = stamp
+  requestAnimationFrame(flipLoop)
+}
+$("flipPlay").onclick = () => { flipNow = 0; flipPlaying = true }
+$("flipScrub").oninput = (e) => { flipPlaying = false; flipNow = e.target.value / 1000; renderFlip(flipNow) }
+
+compute(); buildDom(); render(0); renderFlip(0)
+window.addEventListener("resize", () => render(now))
+requestAnimationFrame(loop); requestAnimationFrame(flipLoop)
+playing = true; $("play").textContent = "暫停"
+</script>
+</body>
+</html>
