@@ -121,115 +121,93 @@ body {
   color: #111;
   background: #fff;
   font-family: Inter, "SF Pro Text", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
 .shell { display: flex; flex-direction: column; min-height: 100%; }
-
-/* 左侧展示区 */
-.stageArea {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: #f5f5f6;
-}
-.phoneWrap {
-  position: relative;
-  flex: none;
-  overflow: hidden;
-  border-radius: 28px;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 6%), 0 30px 60px -20px rgb(0 0 0 / 25%);
-}
+.stageArea { display: flex; flex: none; align-items: center; justify-content: center; padding: 20px; background: #f5f5f6; }
+.phoneWrap { position: relative; flex: none; overflow: hidden; border-radius: 28px; box-shadow: 0 0 0 1px rgb(0 0 0 / 6%), 0 30px 60px -20px rgb(0 0 0 / 25%); }
 #stage { transform-origin: 0 0; }
 
-/* 右侧调参面板 */
-.panel { box-sizing: border-box; width: 100%; padding: 28px 24px 40px; }
-.panel h1 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
-.panel .sub { margin: 6px 0 20px; font-size: 13px; line-height: 1.6; color: #8a8a8f; }
+.side { box-sizing: border-box; width: 100%; padding: 28px 20px 48px; }
+.inner { max-width: 880px; margin: 0 auto; }
+.side h1 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.sub { margin: 6px 0 0; font-size: 13px; line-height: 1.6; color: #8a8a8f; }
+#rmHint { display: none; padding: 10px 12px; margin-top: 16px; font-size: 12px; line-height: 1.6; color: #111; background: #f5f5f6; border-radius: 10px; }
 
-.ctrls { display: flex; gap: 8px; align-items: center; }
-.btn {
-  height: 32px;
-  padding: 0 14px;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  color: #111;
-  cursor: pointer;
-  background: #fff;
-  border: 1px solid #e4e4e7;
-  border-radius: 99px;
-  transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
-}
+.btn { height: 32px; padding: 0 14px; font: inherit; font-size: 13px; font-weight: 500; color: #111; cursor: pointer; background: #fff; border: 1px solid #e4e4e7; border-radius: 99px; transition: background-color 0.15s ease-out; }
 .btn:hover { background: #f5f5f6; }
-.btn--main { min-width: 64px; color: #fff; background: #111; border-color: #111; }
+.btn--main { min-width: 68px; color: #fff; background: #111; border-color: #111; }
 .btn--main:hover { background: #333; }
-.seg { display: flex; padding: 2px; margin-left: auto; background: #f1f1f3; border-radius: 99px; }
+.seg { display: flex; padding: 2px; background: #f1f1f3; border-radius: 99px; }
 .seg .btn { height: 28px; padding: 0 10px; color: #8a8a8f; background: transparent; border-color: transparent; }
 .seg .btn[aria-pressed="true"] { color: #111; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 12%); }
-.tools { display: flex; gap: 8px; margin-top: 8px; }
-.tools .btn { flex: 1; }
 
-/* 贴上参数 */
-.paste { margin-top: 8px; }
-.paste textarea {
-  box-sizing: border-box;
-  display: block;
-  width: 100%;
-  padding: 10px 12px;
-  font: 12px/1.5 ui-monospace, "SF Mono", Menlo, monospace;
-  color: #111;
-  resize: none;
-  background: #fafafa;
-  border: 1px solid #e4e4e7;
-  border-radius: 12px;
-  outline: none;
-  transition: border-color 0.15s ease-out, background-color 0.15s ease-out;
-}
-.paste textarea::placeholder { font-family: Inter, "SF Pro Text", "PingFang SC", sans-serif; color: #b4b4ba; }
+/* 播放列 */
+.transport { display: flex; gap: 8px; align-items: center; margin-top: 24px; }
+.clock { min-width: 84px; margin-left: 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.transport .seg { margin-left: auto; }
+
+/* 时间轴 */
+.tl { position: relative; margin-top: 16px; user-select: none; }
+.tl-row { display: grid; grid-template-columns: 84px 1fr; align-items: center; height: 28px; font-size: 12px; color: #55555a; }
+.tl-row.off { opacity: 0.3; }
+.tl-group { height: 30px; align-items: end; padding-bottom: 4px; font-size: 11px; color: #b4b4ba; letter-spacing: 0.04em; }
+.tl-axis { height: 22px; font-size: 11px; color: #b4b4ba; }
+.tl-lane { position: relative; height: 100%; border-top: 1px solid #f1f1f3; }
+.tl-axis .tl-lane, .tl-group .tl-lane { border-top: 0; }
+.tl-lane i { position: absolute; min-width: 2px; background: #111; border-radius: 3px; }
+.tl-lane i.soft { background: #dcdce0; }
+.tl-tick { position: absolute; top: 0; padding-left: 4px; border-left: 1px solid #ececef; height: 100%; }
+.tl-hit { position: absolute; top: 0; right: 0; bottom: 0; left: 84px; cursor: ew-resize; touch-action: none; }
+.tl-grid { position: absolute; top: 22px; bottom: 0; width: 1px; background: #f5f5f6; }
+.tl-mark { position: absolute; top: 22px; bottom: 0; width: 0; border-left: 1px dashed #c8c8ce; }
+.tl-mark span { position: absolute; bottom: 100%; left: 4px; font-size: 11px; color: #8a8a8f; white-space: nowrap; }
+.tl-head { position: absolute; top: 0; bottom: 0; width: 1px; background: #111; pointer-events: none; }
+.tl-head::before { position: absolute; top: 0; left: -4px; width: 9px; height: 9px; content: ""; background: #111; border-radius: 50%; }
+
+/* 时间表、贴上参数：收合区 */
+details { margin-top: 16px; border-top: 1px solid #ececef; }
+summary { display: flex; align-items: center; height: 44px; font-size: 13px; font-weight: 600; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { margin-left: auto; font-weight: 400; color: #b4b4ba; content: "展开"; }
+details[open] summary::after { content: "收起"; }
+#table { max-height: 232px; margin: 0 0 12px; padding: 14px 16px; overflow: auto; font: 12px/1.7 ui-monospace, "SF Mono", Menlo, monospace; color: #111; white-space: pre; background: #f5f5f6; border-radius: 12px; }
+.paste textarea { box-sizing: border-box; display: block; width: 100%; padding: 10px 12px; font: 12px/1.5 ui-monospace, "SF Mono", Menlo, monospace; color: #111; resize: none; background: #fafafa; border: 1px solid #e4e4e7; border-radius: 12px; outline: none; }
 .paste textarea:focus { background: #fff; border-color: #111; }
-.pasteHint { margin: 8px 0 0; font-size: 12px; line-height: 1.6; color: #b4b4ba; }
+.pasteHint { margin: 8px 0 16px; font-size: 12px; line-height: 1.6; color: #b4b4ba; }
 .pasteHint.ok { color: #111; }
-.pasteHint.bad { color: #c2410c; }
+.pasteHint.bad { color: #111; font-weight: 600; }
 
-#rmHint { display: none; padding: 10px 12px; margin-bottom: 16px; font-size: 12px; line-height: 1.6; color: #7a5b00; background: #fff8e1; border-radius: 10px; }
-
-/* 每组动效一段，用细线分开 */
-.card { padding: 20px 0; margin-top: 20px; border-top: 1px solid #ececef; }
-.card + .card { margin-top: 0; }
-.card header { display: flex; gap: 10px; align-items: center; }
-.card .no { font-size: 12px; font-variant-numeric: tabular-nums; color: #b4b4ba; }
-.card h2 { flex: 1; margin: 0; font-size: 14px; font-weight: 600; }
-.card .tag { font-size: 11px; color: #8a8a8f; }
-.card p { margin: 6px 0 14px; font-size: 12px; line-height: 1.6; color: #8a8a8f; }
+/* 参数 */
+.paramsHead { display: flex; gap: 8px; align-items: center; height: 56px; margin-top: 16px; border-top: 1px solid #ececef; }
+.paramsHead h2 { flex: 1; margin: 0; font-size: 13px; font-weight: 600; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 40px; }
+.card { padding: 14px 0 18px; border-top: 1px solid #ececef; }
+.card header { display: flex; gap: 10px; align-items: center; height: 24px; }
+.card h3 { flex: 1; margin: 0; font-size: 13px; font-weight: 600; }
+.card p { margin: 4px 0 10px; font-size: 12px; line-height: 1.6; color: #8a8a8f; }
 .card.off .ctls, .card.off p { opacity: 0.35; pointer-events: none; }
-
 .switch { position: relative; flex: none; width: 34px; height: 20px; padding: 0; cursor: pointer; background: #dcdce0; border: 0; border-radius: 99px; transition: background-color 0.2s ease-out; }
 .switch::after { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; content: ""; background: #fff; border-radius: 50%; box-shadow: 0 1px 2px rgb(0 0 0 / 20%); transition: transform 0.2s ease-out; }
 .switch[aria-checked="true"] { background: #111; }
 .switch[aria-checked="true"]::after { transform: translateX(14px); }
-
-/* 滑杆：名称 | 轨道 | 读数 */
 .ctl { display: grid; grid-template-columns: 92px 1fr 64px; gap: 12px; align-items: center; height: 30px; font-size: 12px; color: #55555a; }
-.ctl output { font-variant-numeric: tabular-nums; color: #b4b4ba; text-align: right; white-space: nowrap; }
-.ctl.changed output { color: #111; font-weight: 600; }
+.ctl output { color: #b4b4ba; text-align: right; white-space: nowrap; }
+.ctl.changed output { font-weight: 600; color: #111; }
 .ctl input { width: 100%; height: 16px; margin: 0; cursor: pointer; background: transparent; appearance: none; }
 .ctl input::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(to right, #111 var(--fill, 0%), #e4e4e7 var(--fill, 0%)); border-radius: 2px; }
-.ctl input::-webkit-slider-thumb { width: 12px; height: 12px; margin-top: -5px; appearance: none; background: #fff; border: 1.5px solid #111; border-radius: 50%; transition: scale 0.15s ease-out; }
-.ctl input:hover::-webkit-slider-thumb { scale: 1.2; }
+.ctl input::-webkit-slider-thumb { width: 12px; height: 12px; margin-top: -5px; appearance: none; background: #fff; border: 1.5px solid #111; border-radius: 50%; }
 .ctl input::-moz-range-track { height: 2px; background: #e4e4e7; border-radius: 2px; }
 .ctl input::-moz-range-progress { height: 2px; background: #111; border-radius: 2px; }
 .ctl input::-moz-range-thumb { box-sizing: border-box; width: 12px; height: 12px; background: #fff; border: 1.5px solid #111; border-radius: 50%; }
+.note { padding-top: 16px; margin: 8px 0 0; font-size: 12px; line-height: 1.7; color: #b4b4ba; border-top: 1px solid #ececef; }
 
-.note { padding-top: 16px; margin: 0; font-size: 12px; line-height: 1.7; color: #b4b4ba; border-top: 1px solid #ececef; }
-
-@media (min-width: 900px) {
+@media (min-width: 1000px) {
   .shell { flex-direction: row; height: 100%; overflow: hidden; }
-  .stageArea { flex: 1; padding: 0; }
-  .panel { flex: none; width: 400px; height: 100%; overflow-y: auto; border-left: 1px solid #ececef; }
+  .stageArea { padding: 0 32px; }
+  .side { flex: 1; height: 100%; padding: 36px 40px 56px; overflow-y: auto; }
 }
-
 </style>
 </head>
 <body>
@@ -624,68 +602,78 @@ body {
     <div class="absolute inset-[3.3%_76.61%_95.22%_20.51%]"><div data-light="spark" class="absolute inset-[-61.01%]"><img alt="" class="block max-w-none size-full" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0LjkyMjIiIGhlaWdodD0iMjQuOTIyMiIgdmlld0JveD0iMCAwIDI0LjkyMjIgMjQuOTIyMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IiYjMjMwOyYjMTUyOyYjMTU5OyYjMjI5OyYjMTMzOyYjMTM3OyI+CjxnIGlkPSJSZWN0YW5nbGUgNTA3MTIxIiBmaWx0ZXI9InVybCgjZmlsdGVyMF9kZF8wXzQyNCkiPgo8cGF0aCBkPSJNOS44Mzg0OCA2Ljg0ODUyTDEzLjExMDQgMTAuNjcyOEwxOC4wNzM3IDkuODM4NDhMMTQuMjQ5NSAxMy4xMTA0TDE1LjA4MzcgMTguMDczN0wxMS44MTE4IDE0LjI0OTVMNi44NDg1MiAxNS4wODM3TDEwLjY3MjggMTEuODExOEw5LjgzODQ4IDYuODQ4NTJaIiBmaWxsPSIjRkZGQjlGIi8+CjwvZz4KPC9nPgo8ZGVmcz4KPGZpbHRlciBpZD0iZmlsdGVyMF9kZF8wXzQyNCIgeD0iMS4xNjAzN2UtMDciIHk9IjAiIHdpZHRoPSIyNC45MjIyIiBoZWlnaHQ9IjI0LjkyMjIiIGZpbHRlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIj4KPGZlRmxvb2QgZmxvb2Qtb3BhY2l0eT0iMCIgcmVzdWx0PSJCYWNrZ3JvdW5kSW1hZ2VGaXgiLz4KPGZlQ29sb3JNYXRyaXggaW49IlNvdXJjZUFscGhhIiB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMTI3IDAiIHJlc3VsdD0iaGFyZEFscGhhIi8+CjxmZU9mZnNldC8+CjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjMuNDI0MjYiLz4KPGZlQ29tcG9zaXRlIGluMj0iaGFyZEFscGhhIiBvcGVyYXRvcj0ib3V0Ii8+CjxmZUNvbG9yTWF0cml4IHR5cGU9Im1hdHJpeCIgdmFsdWVzPSIwIDAgMCAwIDEgMCAwIDAgMCAwLjcyIDAgMCAwIDAgMCAwIDAgMCAxIDAiLz4KPGZlQmxlbmQgbW9kZT0ibm9ybWFsIiBpbjI9IkJhY2tncm91bmRJbWFnZUZpeCIgcmVzdWx0PSJlZmZlY3QxX2Ryb3BTaGFkb3dfMF80MjQiLz4KPGZlQ29sb3JNYXRyaXggaW49IlNvdXJjZUFscGhhIiB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMCAwIDAgMTI3IDAiIHJlc3VsdD0iaGFyZEFscGhhIi8+CjxmZU9mZnNldCBkeD0iMC44NTYwNjUiIGR5PSIwLjg1NjA2NSIvPgo8ZmVDb21wb3NpdGUgaW4yPSJoYXJkQWxwaGEiIG9wZXJhdG9yPSJvdXQiLz4KPGZlQ29sb3JNYXRyaXggdHlwZT0ibWF0cml4IiB2YWx1ZXM9IjAgMCAwIDAgMC45MDU4ODIgMCAwIDAgMCAwLjE3MjU0OSAwIDAgMCAwIDAuODI3NDUxIDAgMCAwIDEgMCIvPgo8ZmVCbGVuZCBtb2RlPSJub3JtYWwiIGluMj0iZWZmZWN0MV9kcm9wU2hhZG93XzBfNDI0IiByZXN1bHQ9ImVmZmVjdDJfZHJvcFNoYWRvd18wXzQyNCIvPgo8ZmVCbGVuZCBtb2RlPSJub3JtYWwiIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9ImVmZmVjdDJfZHJvcFNoYWRvd18wXzQyNCIgcmVzdWx0PSJzaGFwZSIvPgo8L2ZpbHRlcj4KPC9kZWZzPgo8L3N2Zz4K"></div></div>
   </div>
 </div></div></main>
-  
-<aside class="panel">
-  <h1>MysteryBox 动效预览</h1>
-  <p class="sub">拖动滑杆即时生效。数字变黑表示改过。</p>
-  <div id="rmHint">系统已开启「减少动态效果」，不播进场，动效默认停在第一帧。点「播放」可手动查看。</div>
-  <div class="ctrls">
-    <button type="button" class="btn btn--main" id="btnPlay">暂停</button>
-    <button type="button" class="btn" id="btnReplay">重播</button>
-    <div class="seg">
-      <button type="button" class="btn" data-rate="1" aria-pressed="true">1×</button>
-      <button type="button" class="btn" data-rate="0.5" aria-pressed="false">0.5×</button>
-      <button type="button" class="btn" data-rate="0.25" aria-pressed="false">0.25×</button>
+  <section class="side"><div class="inner">
+    <h1>MysteryBox 动效预览</h1>
+    <p class="sub">拖时间轴看任意一刻；拖滑杆改参数，时间轴跟着变。空格键播放 / 暂停。</p>
+    <div id="rmHint">系统已开启「减少动态效果」，不播进场，动效默认停在第一帧。点「播放」可手动查看。</div>
+
+    <div class="transport">
+      <button type="button" class="btn btn--main" id="btnPlay">暂停</button>
+      <button type="button" class="btn" id="btnReplay">从头</button>
+      <span class="clock" id="clock">0.00 s</span>
+      <div class="seg">
+        <button type="button" class="btn" data-rate="1" aria-pressed="true">1×</button>
+        <button type="button" class="btn" data-rate="0.5" aria-pressed="false">0.5×</button>
+        <button type="button" class="btn" data-rate="0.25" aria-pressed="false">0.25×</button>
+        <button type="button" class="btn" data-rate="0.1" aria-pressed="false">0.1×</button>
+      </div>
     </div>
-  </div>
-  <div class="tools">
-    <button type="button" class="btn" id="btnReset">重置参数</button>
-    <button type="button" class="btn" id="btnCopy">复制参数</button>
-  </div>
-  <div class="paste">
-    <textarea id="pasteBox" rows="2" spellcheck="false" placeholder="把复制的参数贴到这里，自动套用"></textarea>
-    <p id="pasteHint" class="pasteHint">分享调好的效果：点「复制参数」→ 把文字发给对方 → 对方贴到上面这格。</p>
-  </div>
+    <div class="tl" id="tl"></div>
 
-  
-  <section class="card">
-    <header><span class="no">00</span><h2>进场</h2><span class="tag">点「重播」再看</span></header>
-    <p>标题落下 → 四台设备依次浮起 → 盲盒落入 → 按钮长出 → 播报进场。</p>
-    <div class="ctls" data-controls="intro"></div>
-  </section>
-  
-  <section class="card">
-    <header><span class="no">01</span><h2>灯光氛围</h2><button type="button" class="switch" role="switch" aria-checked="true" data-toggle="lights" aria-label="开关"></button></header>
-    <p>两道光束左右摇摆；光束、光晕、星光各自明暗呼吸，互不同步。</p>
-    <div class="ctls" data-controls="lights"></div>
-  </section>
-  
-  <section class="card">
-    <header><span class="no">02</span><h2>中奖播报</h2><button type="button" class="switch" role="switch" aria-checked="true" data-toggle="ticker" aria-label="开关"></button></header>
-    <p>两行胶囊从右侧进入，匀速向左，到左侧边走边淡出。</p>
-    <div class="ctls" data-controls="ticker"></div>
-  </section>
-  
-  <section class="card">
-    <header><span class="no">03</span><h2>盲盒抖动</h2><button type="button" class="switch" role="switch" aria-checked="true" data-toggle="boxes" aria-label="开关"></button></header>
-    <p>橙黄 → 蓝 → 紫 → 绿依次抖一下，以盒底为轴，不改大小。</p>
-    <div class="ctls" data-controls="boxes"></div>
-  </section>
-  
-  <section class="card">
-    <header><span class="no">04</span><h2>按钮描边扫光</h2><button type="button" class="switch" role="switch" aria-checked="true" data-toggle="sweep" aria-label="开关"></button></header>
-    <p>高光沿描边顺时针走一圈，四个按钮错开。圈间休息调到 0 就是不间断。</p>
-    <div class="ctls" data-controls="sweep"></div>
-  </section>
+    <details open>
+      <summary>时间表</summary>
+      <pre id="table"></pre>
+      <button type="button" class="btn" id="btnCopyTable" style="margin-bottom:16px">复制时间表</button>
+    </details>
 
-  <p class="note">所有动效只动 transform 与 opacity，以关键帧交给浏览器播放，没有逐帧 JS。</p>
-</aside>
+    <div class="paramsHead">
+      <h2>参数</h2>
+      <button type="button" class="btn" id="btnReset">重置参数</button>
+      <button type="button" class="btn" id="btnCopy">复制参数</button>
+    </div>
+    <div class="cards">
+      <section class="card">
+        <header><h3>进场</h3></header>
+        <p>标题落下 → 四台设备依次浮起 → 盲盒落入 → 按钮长出 → 播报进场。</p>
+        <div class="ctls" data-controls="intro"></div>
+      </section>
+      <section class="card">
+        <header><h3>灯光氛围</h3><button type="button" class="switch" role="switch" aria-checked="true" data-toggle="lights" aria-label="开关"></button></header>
+        <p>两道光束左右摇摆；光束、光晕、星光各自明暗呼吸，互不同步。</p>
+        <div class="ctls" data-controls="lights"></div>
+      </section>
+      <section class="card">
+        <header><h3>中奖播报</h3><button type="button" class="switch" role="switch" aria-checked="true" data-toggle="ticker" aria-label="开关"></button></header>
+        <p>两行胶囊从右侧进入，匀速向左，到左侧边走边淡出。</p>
+        <div class="ctls" data-controls="ticker"></div>
+      </section>
+      <section class="card">
+        <header><h3>盲盒抖动</h3><button type="button" class="switch" role="switch" aria-checked="true" data-toggle="boxes" aria-label="开关"></button></header>
+        <p>橙黄 → 蓝 → 紫 → 绿依次抖一下，以盒底为轴，不改大小。</p>
+        <div class="ctls" data-controls="boxes"></div>
+      </section>
+      <section class="card">
+        <header><h3>按钮描边扫光</h3><button type="button" class="switch" role="switch" aria-checked="true" data-toggle="sweep" aria-label="开关"></button></header>
+        <p>高光沿描边顺时针走一圈，四个按钮错开。圈间休息调到 0 就是不间断。</p>
+        <div class="ctls" data-controls="sweep"></div>
+      </section>
+    </div>
+
+    <details class="paste">
+      <summary>贴上别人给的参数</summary>
+      <textarea id="pasteBox" rows="3" spellcheck="false" placeholder="把复制的参数贴到这里，自动套用"></textarea>
+      <p id="pasteHint" class="pasteHint">分享调好的效果：点「复制参数」→ 把文字发给对方 → 对方贴到上面这格。</p>
+    </details>
+
+    <p class="note">所有动效只动 transform 与 opacity，以关键帧交给浏览器播放。时间轴只是读取并设定播放进度，不参与每一帧的计算。</p>
+  </div></section>
 </div>
 <script>
+
 /* ============================================================
  * MysteryBox 动效预览
  * 所有动画只动 transform / opacity，由浏览器原生的
- * element.animate()（Web Animations）播放，没有逐帧 JS 循环。
+ * element.animate()（Web Animations）播放；时间轴靠设定各动画的播放进度来拖动。
  * 调参只改下面 CONFIG。
  * ============================================================ */
 
@@ -785,16 +773,22 @@ const pick = (list, index) => list[index % list.length]
 /** 各组动画的 Animation 实例，暂停 / 重播 / 开关都靠它 */
 const registry = { lights: new Set(), ticker: new Set(), boxes: new Set(), sweep: new Set(), intro: new Set() }
 const state = {
+  withIntro: true,
   playing: true,
   rate: 1,
   reducedMotion: false,
   enabled: { lights: true, ticker: true, boxes: true, sweep: true },
 }
 
-/** 登记一个动画，并套用当前的速度与暂停状态 */
+/** 主时钟：一个不画任何东西的动画，所有动画的进度都以它为准 */
+let clock = null
+const now = () => (clock ? Number(clock.currentTime) || 0 : 0)
+
+/** 登记一个动画，并对齐到主时钟当前的时刻、速度与暂停状态 */
 function track(group, animation) {
   registry[group].add(animation)
   animation.playbackRate = state.rate
+  animation.currentTime = now()
   if (!state.playing) animation.pause()
   return animation
 }
@@ -861,7 +855,8 @@ function buildLights() {
  * 2. 中奖播报：胶囊从右侧进入 → 匀速向左 → 到左侧淡出
  *    每条走完一趟才换下一条文案再出发（JS 只在“走完”时被叫一次）
  * ============================================================ */
-let messageCursor = 0
+/** 每条胶囊的起跑延迟与一趟时长，换文案时用 */
+let tickerItems = []
 
 function buildTicker({ withIntro }) {
   const cfg = CONFIG.ticker
@@ -876,33 +871,35 @@ function buildTicker({ withIntro }) {
     { opacity: 0, offset: at(cfg.fadeFrom - cfg.fadeLength) },
     { transform: `translateX(${endX}px)`, opacity: 0, offset: 1 },
   ]
+  const duration = (travel / cfg.speed) * 1000
 
-  const launch = (item, duration, delay) => {
-    const [prize, name] = pick(cfg.messages, messageCursor++)
-    item.querySelector(".tk-prize").textContent = prize
-    item.querySelector(".tk-name").textContent = name
-    const animation = track("ticker", item.animate(keyframes, { duration, delay, easing: "linear", fill: "both" }))
-    animation.onfinish = () => {
-      registry.ticker.delete(animation)
-      animation.cancel()
-      launch(item, duration, 0)
-    }
-  }
-
-  messageCursor = 0
+  tickerItems = []
   $$(".tk-row").forEach((row, rowIndex) => {
-    const duration = (travel / cfg.speed) * 1000
     row.style.top = `${cfg.rows[rowIndex].top}px`
     $$(".tk-item", row).forEach((item, i) => {
-      if (withIntro) {
-        // 播进场时：画面先空着，到播报那一拍才陆续从右侧进入；第二行晚半个间隔
-        launch(item, duration, CONFIG.intro.tickerAt + (duration * (i + rowIndex * 0.5)) / cfg.perRow)
-      } else {
-        // 不播进场时：负 delay 让画面一开始就有胶囊在路上
-        launch(item, duration, -duration * ((i / cfg.perRow + cfg.rows[rowIndex].phase) % 1))
-      }
+      // 播进场时：画面先空着，到播报那一拍才陆续从右侧进入，第二行晚半个间隔
+      // 不播进场时：负 delay 让画面一开始就有胶囊在路上
+      const delay = withIntro
+        ? CONFIG.intro.tickerAt + (duration * (i + rowIndex * 0.5)) / cfg.perRow
+        : -duration * ((i / cfg.perRow + cfg.rows[rowIndex].phase) % 1)
+      tickerItems.push({ item, delay, duration, base: rowIndex * cfg.perRow + i })
+      track("ticker", item.animate(keyframes, { duration, delay, easing: "linear", fill: "backwards", iterations: Infinity }))
     })
   })
+  syncTicker()
+}
+
+/** 每条胶囊走到第几趟就显示第几组文案 */
+function syncTicker() {
+  const messages = CONFIG.ticker.messages
+  for (const { item, delay, duration, base } of tickerItems) {
+    const lap = Math.max(0, Math.floor((now() - delay) / duration))
+    const index = String((base + lap * tickerItems.length) % messages.length)
+    if (item.dataset.message === index) continue
+    item.dataset.message = index
+    item.querySelector(".tk-prize").textContent = messages[index][0]
+    item.querySelector(".tk-name").textContent = messages[index][1]
+  }
 }
 
 /* ============================================================
@@ -1015,8 +1012,7 @@ function buildIntro() {
   const cfg = CONFIG.intro
   const once = (el, frames, timing) => {
     if (!el) return
-    const animation = track("intro", el.animate(frames, { fill: "backwards", ...timing }))
-    animation.onfinish = () => registry.intro.delete(animation)
+    track("intro", el.animate(frames, { fill: "backwards", ...timing }))
   }
   /** 位移 / 缩放一条轨，淡入另一条轨 */
   const enter = (el, from, to, { delay, duration, easing = EASE.power3Out, fade = 300 }) => {
@@ -1066,33 +1062,63 @@ function buildIntro() {
 }
 
 /* ============================================================
- * 预览控制：播放 / 暂停 / 重播 / 速度 / 四个开关
+ * 预览控制：主时钟、播放 / 暂停 / 拖动 / 速度 / 四个开关
  * ============================================================ */
 const builders = { lights: buildLights, ticker: buildTicker, boxes: buildBoxes, sweep: buildSweep }
+/** 时间轴画出来的长度（ms）；循环动效在这之后照样一直播 */
+const WINDOW_MS = 12000
+
+const everyAnimation = () => [clock, ...Object.values(registry).flatMap((set) => [...set])]
+/** 只播一次且已经播完的动画，再叫它播放会从头重来，所以要跳过 */
+const isOver = (animation) => animation.currentTime >= animation.effect.getComputedTiming().endTime
 
 function clearGroup(group) {
   registry[group].forEach((animation) => animation.cancel())
   registry[group].clear()
 }
 
-function restartGroup(group, withIntro = false) {
+function restartGroup(group) {
   clearGroup(group)
-  if (state.enabled[group]) builders[group]({ withIntro })
+  if (state.enabled[group]) builders[group]({ withIntro: state.withIntro })
+  // 进场要盖在循环上面：同一个元素上后建立的动画优先
+  if (state.withIntro) {
+    clearGroup("intro")
+    buildIntro()
+  }
+  drawTimeline()
 }
 
 function setPlaying(playing) {
   state.playing = playing
-  Object.values(registry).forEach((set) => set.forEach((a) => (playing ? a.play() : a.pause())))
+  everyAnimation().forEach((a) => {
+    if (!playing) return a.pause()
+    if (!isOver(a)) a.play()
+  })
   document.getElementById("btnPlay").textContent = playing ? "暂停" : "播放"
+  if (playing) requestAnimationFrame(tick)
 }
 
-/** 全部从头再来，并重新播进场 */
+/** 把所有动画摆到第 ms 毫秒的样子 */
+function seek(ms) {
+  everyAnimation().forEach((a) => {
+    a.currentTime = ms
+    if (!state.playing) a.pause()
+  })
+  syncTicker()
+  paintHead()
+}
+
+/** 全部从头再来 */
 function restartAll() {
-  const withIntro = !state.reducedMotion
-  clearGroup("intro")
-  Object.keys(builders).forEach((group) => restartGroup(group, withIntro))
-  // 进场最后建立：同一个元素上后建立的动画优先，进场播完才轮到循环
-  if (withIntro) buildIntro()
+  state.withIntro = !state.reducedMotion
+  Object.keys(registry).forEach(clearGroup)
+  if (clock) clock.cancel()
+  clock = new Animation(new KeyframeEffect(null, null, { duration: 1e9 }))
+  clock.playbackRate = state.rate
+  clock.play()
+  Object.keys(builders).forEach((group) => state.enabled[group] && builders[group]({ withIntro: state.withIntro }))
+  if (state.withIntro) buildIntro()
+  drawTimeline()
 }
 
 function replay() {
@@ -1103,8 +1129,120 @@ function replay() {
 
 function setRate(rate) {
   state.rate = rate
-  Object.values(registry).forEach((set) => set.forEach((a) => (a.playbackRate = rate)))
+  everyAnimation().forEach((a) => (a.playbackRate = rate))
   $$("[data-rate]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.rate) === rate)))
+}
+
+/** 播放中每一帧只做三件事：读主时钟 → 移播放头 → 看播报要不要换文案 */
+function tick() {
+  if (!state.playing) return
+  paintHead()
+  syncTicker()
+  requestAnimationFrame(tick)
+}
+
+function paintHead() {
+  const ms = now()
+  document.getElementById("clock").textContent = `${(ms / 1000).toFixed(2)} s`
+  const head = document.getElementById("tlHead")
+  if (head) head.style.left = `${Math.min(ms / WINDOW_MS, 1) * 100}%`
+}
+
+/* ============================================================
+ * 时间轴：每一行的区间都由 CONFIG 算出来，滑杆一动就重画
+ * ============================================================ */
+const sec = (ms) => (ms / 1000).toFixed(2)
+
+function buildTracks() {
+  const c = CONFIG.intro
+  const r = CONFIG.rhythm
+  const rows = []
+  if (state.withIntro) {
+    const devices = c.deviceOrder.map((id, turn) => ({ id, at: c.deviceAt + turn * c.deviceStagger }))
+    const bolts = $$('[data-light="bolt"]').length
+    const each = (offset, length) => devices.map((d, i) => [d.at + offset, d.at + offset + length, i])
+    rows.push(
+      { group: "进场", name: "标题落下", ease: "power3Out", segs: [[c.titleAt, c.titleAt + 800]] },
+      { name: "闪电通电", ease: "闪两下后常亮", segs: [[c.boltAt, c.boltAt + (bolts - 1) * 90 + 480]] },
+      { name: "设备浮起", ease: "power3Out", segs: each(0, 800) },
+      { name: "盲盒落入", ease: "backOut，略冲过头", segs: each(c.boxAfter, c.boxDuration) },
+      { name: "盒底光闪", ease: "ease-out", segs: each(c.boxAfter + c.boxDuration * 0.7, 450) },
+      { name: "按钮长出", ease: "power3Out", segs: each(c.boxAfter + c.pillAfter, 300) },
+    )
+  }
+
+  // 盲盒抖动：四个盒子共用一个周期，一轮一轮往后排
+  const boxCycle = Math.max(r.boxCycle, r.boxStep * (r.boxOrder.length - 1) + CONFIG.shake.duration)
+  const boxStart = state.withIntro ? introEnd() : r.boxFirstDelay
+  const shakes = []
+  for (let round = boxStart; round < WINDOW_MS; round += boxCycle)
+    r.boxOrder.forEach((_, turn) => shakes.push([round + turn * r.boxStep, round + turn * r.boxStep + CONFIG.shake.duration, turn]))
+
+  // 按钮扫光：四个按钮各自循环，起点错开
+  const sweepCycle = r.sweepLap + r.sweepRest
+  const laps = []
+  $$(".pill").forEach((_, i) => {
+    for (let start = -sweepCycle * ((i * r.sweepStagger) % 1); start < WINDOW_MS; start += sweepCycle)
+      if (start + r.sweepLap > 0) laps.push([Math.max(start, 0), start + r.sweepLap, i])
+  })
+
+  const tickerStart = state.withIntro ? c.tickerAt : 0
+  rows.push(
+    { group: "循环", key: "boxes", name: "盲盒抖动", segs: shakes,
+      text: `${sec(boxStart)} s 起，每 ${sec(boxCycle)} s 一轮；四个盒子相隔 ${sec(r.boxStep)} s，各抖 ${sec(CONFIG.shake.duration)} s` },
+    { key: "sweep", name: "按钮扫光", segs: laps,
+      text: `一圈 ${sec(r.sweepLap)} s，休息 ${sec(r.sweepRest)} s；相邻按钮错开 ${r.sweepStagger} 个周期` },
+    { key: "ticker", name: "中奖播报", soft: true, segs: [[tickerStart, WINDOW_MS]],
+      text: `${sec(tickerStart)} s 起，每秒走 ${CONFIG.ticker.speed} px，匀速不停` },
+    { key: "lights", name: "灯光氛围", soft: true, segs: [[0, WINDOW_MS]],
+      text: "一直在呼吸与摇摆，各盏灯周期不同" },
+  )
+  return rows
+}
+
+function drawTimeline() {
+  const rows = buildTracks()
+  const pct = (ms) => `${(Math.min(Math.max(ms, 0), WINDOW_MS) / WINDOW_MS) * 100}%`
+  const ticks = Array.from({ length: WINDOW_MS / 2000 }, (_, i) => `<span class="tl-tick" style="left:${pct(i * 2000)}">${i * 2}s</span>`).join("")
+  const bars = (row) => {
+    const lanes = Math.max(...row.segs.map((s) => s[2] ?? 0)) + 1
+    const height = lanes > 1 ? 3 : 6
+    const top = (28 - (lanes * height + (lanes - 1) * 2)) / 2
+    return row.segs.map(([s, e, lane = 0]) =>
+      `<i class="${row.soft ? "soft" : ""}" style="left:${pct(s)};width:calc(${pct(e)} - ${pct(s)});top:${top + lane * (height + 2)}px;height:${height}px"></i>`).join("")
+  }
+  const grid = Array.from({ length: WINDOW_MS / 1000 + 1 }, (_, i) => `<span class="tl-grid" style="left:${pct(i * 1000)}"></span>`).join("")
+  const mark = state.withIntro ? `<span class="tl-mark" style="left:${pct(introEnd())}"></span>` : ""
+  document.getElementById("tl").innerHTML =
+    `<div class="tl-row tl-axis"><span></span><div class="tl-lane">${ticks}</div></div>` +
+    rows.map((row) =>
+      (row.group ? `<div class="tl-row tl-group"><span>${row.group}</span><div class="tl-lane"></div></div>` : "") +
+      `<div class="tl-row${row.key && !state.enabled[row.key] ? " off" : ""}"><span>${row.name}</span><div class="tl-lane">${bars(row)}</div></div>`).join("") +
+    `<div class="tl-hit" id="tlHit">${grid}${mark}<span class="tl-head" id="tlHead"></span></div>`
+
+  // 时间表：进场逐条列，循环各一句
+  const lines = []
+  for (const row of rows) {
+    if (row.group) lines.push(lines.length ? `\n【${row.group}】` : `【${row.group}】`)
+    if (row.text) lines.push(`${row.name}　${row.text}`)
+    else row.segs.forEach(([s, e], i) => lines.push(`${sec(s)} → ${sec(e)}　${row.name}${row.segs.length > 1 ? ` ${i + 1}` : ""}　（${row.ease}）`))
+  }
+  if (state.withIntro) lines.splice(lines.findIndex((l) => l.includes("【循环】")), 0, `${sec(introEnd())}　进场结束，之后只剩循环`)
+  document.getElementById("table").textContent = lines.join("\n")
+
+  // 在时间轴上按住拖动 = 暂停并跳到那一刻
+  const hit = document.getElementById("tlHit")
+  const jump = (event) => {
+    const box = hit.getBoundingClientRect()
+    seek(Math.min(Math.max((event.clientX - box.left) / box.width, 0), 1) * WINDOW_MS)
+  }
+  hit.addEventListener("pointerdown", (event) => {
+    hit.setPointerCapture(event.pointerId)
+    setPlaying(false)
+    jump(event)
+  })
+  hit.addEventListener("pointermove", (event) => hit.hasPointerCapture(event.pointerId) && jump(event))
+  paintHead()
 }
 
 /* ============================================================
@@ -1247,13 +1385,18 @@ function applyPasted(text) {
 function fit() {
   const wrap = document.getElementById("phoneWrap")
   const stage = document.getElementById("stage")
-  const wide = window.innerWidth >= 900
-  const scale = wide
-    ? Math.min((window.innerHeight - 96) / 844, (window.innerWidth - 400 - 96) / 390, 1.1)
-    : Math.min((window.innerWidth - 40) / 390, 1.1)
+  const scale = window.innerWidth >= 1000
+    ? Math.min((window.innerHeight - 64) / 844, 1)
+    : Math.min((window.innerWidth - 40) / 390, 1)
   wrap.style.width = `${390 * scale}px`
   wrap.style.height = `${844 * scale}px`
   stage.style.transform = `scale(${scale})`
+}
+
+async function copyTable(button) {
+  await navigator.clipboard.writeText(document.getElementById("table").textContent)
+  button.textContent = "已复制"
+  setTimeout(() => (button.textContent = "复制时间表"), 1500)
 }
 
 function init() {
@@ -1276,6 +1419,7 @@ function init() {
   renderControls()
   document.getElementById("btnReset").addEventListener("click", resetConfig)
   document.getElementById("btnCopy").addEventListener("click", (e) => copyConfig(e.currentTarget))
+  document.getElementById("btnCopyTable").addEventListener("click", (e) => copyTable(e.currentTarget))
   document.getElementById("pasteBox").addEventListener("input", (e) => applyPasted(e.currentTarget.value))
   $$("[data-rate]").forEach((b) => b.addEventListener("click", () => setRate(Number(b.dataset.rate))))
   $$("[data-toggle]").forEach((sw) => {
@@ -1286,6 +1430,11 @@ function init() {
       sw.closest(".card").classList.toggle("off", !state.enabled[group])
       restartGroup(group)
     })
+  })
+  window.addEventListener("keydown", (event) => {
+    if (event.code !== "Space" || /INPUT|TEXTAREA|BUTTON/.test(event.target.tagName)) return
+    event.preventDefault()
+    setPlaying(!state.playing)
   })
 }
 
