@@ -1062,7 +1062,7 @@ function buildIntro() {
  * ============================================================ */
 const builders = { lights: buildLights, ticker: buildTicker, boxes: buildBoxes, sweep: buildSweep }
 /** 时间轴画出来的长度（ms）；循环动效在这之后照样一直播 */
-const WINDOW_MS = 12000
+const WINDOW_MS = 8000
 
 const everyAnimation = () => [clock, ...Object.values(registry).flatMap((set) => [...set])]
 /** 只播一次且已经播完的动画，再叫它播放会从头重来，所以要跳过 */
